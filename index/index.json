@@ -1590,9 +1590,13 @@
         "chart": {
           "channels": {
             "stable": {
-              "head": "0.7.0",
+              "head": "0.7.2",
               "ref": "oci://ghcr.io/openeverest/charts/provider-percona-postgresql",
               "releases": [
+                {
+                  "digest": "sha256:98eeb24069c0cfa231843609a307e2a9aeef620633c1f807066d423ed7238886",
+                  "version": "0.7.2"
+                },
                 {
                   "digest": "sha256:2ad4d551b82dcc9568622ace9c9cbebe6eb9ae9f64bcb76fa56a19b928c7984f",
                   "version": "0.7.0"
@@ -1634,7 +1638,7 @@
                   "version": "0.1.0"
                 }
               ],
-              "version": "0.7.0"
+              "version": "0.7.2"
             }
           },
           "defaultChannel": "stable"
@@ -1816,9 +1820,13 @@
         "chart": {
           "channels": {
             "stable": {
-              "head": "0.3.0",
+              "head": "0.3.2",
               "ref": "oci://ghcr.io/openeverest/charts/provider-percona-server-mysql",
               "releases": [
+                {
+                  "digest": "sha256:b49c35fa3f044ceaa9d66e26ee8748fdd5b2f81329ef339c80b4aa1f08b678f0",
+                  "version": "0.3.2"
+                },
                 {
                   "digest": "sha256:87a56b695fb5a4c462dfb24917dfa3faba1ffdc0d1b3ea92b16be6d4b409ef69",
                   "version": "0.3.0"
@@ -1832,7 +1840,7 @@
                   "version": "0.1.0"
                 }
               ],
-              "version": "0.3.0"
+              "version": "0.3.2"
             }
           },
           "defaultChannel": "stable"
@@ -3246,7 +3254,7 @@
   "kind": "ExtensionIndex",
   "metadata": {
     "catalogId": "openeverest-official",
-    "generatedAt": "2026-12-01T05:50:18Z",
+    "generatedAt": "2026-12-02T16:58:53+03:00",
     "schemaVersion": "v1",
     "totalExtensions": 32
   }
