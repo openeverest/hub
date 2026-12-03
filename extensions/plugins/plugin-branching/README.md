@@ -5,19 +5,27 @@ testing, migration validation, preview environments and AI-agent workflows.
 The plugin supports clone and snapshot branches, resets, restore points,
 rollback and promotion for supported providers.
 
+**Source:** https://github.com/solanicaio/plugin-branching
+
 **Documentation:** https://solanica.io/docs/extensions/plugin-branching/overview
 
-## Access
+**License:** Apache-2.0
 
-This is a **gated**, commercial extension. It is listed in the hub for
-discovery only and cannot be installed from the public catalog. A license and
-private registry credentials are required.
+## Install
 
-- **Request access:** https://solanica.io/contact-us?utm_source=hub-plugin-branching
-- **Sales:** sales@solanica.io
+The chart is published publicly to GHCR:
 
-After access is granted, Solanica provides the chart reference and installation
-instructions.
+```bash
+helm install plugin-branching \
+  oci://ghcr.io/solanicaio/charts/plugin-branching \
+  --version 0.2.1 \
+  --namespace everest-system
+```
+
+On upgrades, apply the chart's CRDs before upgrading because Helm does not
+upgrade CRDs automatically. See the [release notes](https://github.com/solanicaio/plugin-branching/releases/tag/v0.2.1)
+for the upgrade commands and the [plugin documentation](https://solanica.io/docs/extensions/plugin-branching/overview)
+for requirements and configuration.
 
 ## Supported providers
 
