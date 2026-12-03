@@ -2801,9 +2801,13 @@
         "chart": {
           "channels": {
             "stable": {
-              "head": "0.2.8",
+              "head": "0.2.9",
               "ref": "oci://ghcr.io/openeverest/charts/plugin-user-management",
               "releases": [
+                {
+                  "digest": "sha256:a1a56706dff51f638d5df1279ca8f603f42dcf09f9b6dc25c95630d75454f59c",
+                  "version": "0.2.9"
+                },
                 {
                   "digest": "sha256:304a78fb94da32114fb8297c7382d9318c68e4ddcd227ae0f60bce1623d7c7bb",
                   "version": "0.2.8"
@@ -2853,7 +2857,7 @@
                   "version": "0.1.0"
                 }
               ],
-              "version": "0.2.8"
+              "version": "0.2.9"
             }
           },
           "defaultChannel": "stable"
@@ -3286,7 +3290,7 @@
   "kind": "ExtensionIndex",
   "metadata": {
     "catalogId": "openeverest-official",
-    "generatedAt": "2026-12-03T23:23:55+03:00",
+    "generatedAt": "2026-12-03T23:56:29+03:00",
     "schemaVersion": "v1",
     "totalExtensions": 32
   }
