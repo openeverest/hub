@@ -218,9 +218,13 @@
         "chart": {
           "channels": {
             "stable": {
-              "head": "0.4.3",
+              "head": "0.4.4",
               "ref": "oci://ghcr.io/openeverest/charts/provider-cloudnative-pg",
               "releases": [
+                {
+                  "digest": "sha256:1d225e6468cc669d418c6efe89372b7d545ffff667e05520711bf50ea54e1871",
+                  "version": "0.4.4"
+                },
                 {
                   "digest": "sha256:91deb185662764a2d0b7f918dcce8cb2cb7e3506d3f5500e1e6455fbad3728ce",
                   "version": "0.4.3"
@@ -246,7 +250,7 @@
                   "version": "0.3.4"
                 }
               ],
-              "version": "0.4.3"
+              "version": "0.4.4"
             }
           },
           "defaultChannel": "stable"
@@ -2177,7 +2181,29 @@
       "verified": false
     },
     {
-      "access": "gated",
+      "access": "public",
+      "artifacts": {
+        "chart": {
+          "channels": {
+            "stable": {
+              "head": "0.2.1",
+              "ref": "oci://ghcr.io/solanicaio/charts/plugin-branching",
+              "releases": [
+                {
+                  "digest": "sha256:b4dc7492f3758065059cec42ad097f07c97fcb196ea978a188adc635dafd526b",
+                  "version": "0.2.1"
+                },
+                {
+                  "digest": "sha256:52b49a087a419e083bfcd7be39b8674b4c5c203c97bb95205aa8b600aba409a3",
+                  "version": "0.2.0"
+                }
+              ],
+              "version": "0.2.1"
+            }
+          },
+          "defaultChannel": "stable"
+        }
+      },
       "capabilities": {
         "cloneBranches": true,
         "databaseBranching": true,
@@ -2196,16 +2222,17 @@
         "development",
         "automation"
       ],
-      "description": "Create instant, writable branches of OpenEverest databases for development,\ntesting, migration validation and AI-agent workflows. Branch, reset, restore\nand promote database state without cloning production infrastructure.\nCommercial, gated extension provided by Solanica.\n",
+      "description": "Create instant, writable branches of OpenEverest databases for development,\ntesting, migration validation and AI-agent workflows. Branch, reset, restore\nand promote database state without cloning production infrastructure.\n",
       "displayName": "Database Branching",
-      "gated": {
-        "contactUrl": "https://solanica.io/contact-us?utm_source=hub-plugin-branching",
-        "instructions": "Commercial license required. Contact Solanica to request access, licensing, and private registry credentials.",
-        "provider": "Solanica"
-      },
       "health": "unknown",
-      "homepage": "https://solanica.io/docs/extensions/plugin-branching/overview",
+      "homepage": "https://github.com/solanicaio/plugin-branching",
       "icon": "https://raw.githubusercontent.com/openeverest/hub/main/extensions/plugins/plugin-branching/branching-icon.svg",
+      "install": {
+        "helm": {
+          "namespace": "everest-system",
+          "releaseName": "plugin-branching"
+        }
+      },
       "integration": null,
       "keywords": [
         "branching",
@@ -2215,7 +2242,7 @@
         "rollback",
         "ai-agents"
       ],
-      "license": "EULA",
+      "license": "Apache-2.0",
       "maintainers": [
         {
           "email": "sales@solanica.io",
@@ -2236,7 +2263,8 @@
         ]
       },
       "provider": null,
-      "sourceRepo": "",
+      "publisher": "solanicaio",
+      "sourceRepo": "https://github.com/solanicaio/plugin-branching",
       "thirdParty": true,
       "type": "plugin",
       "verified": false
@@ -3122,9 +3150,13 @@
         "chart": {
           "channels": {
             "stable": {
-              "head": "0.2.1",
+              "head": "0.2.2",
               "ref": "oci://ghcr.io/openeverest/charts/provider-valkey",
               "releases": [
+                {
+                  "digest": "sha256:de0fb881684e0429e7405c3a94e356ef7f232883b23f3530a81261a38b77079f",
+                  "version": "0.2.2"
+                },
                 {
                   "digest": "sha256:f8b68e52fa846dbb61bb7da52a2255eb65963854263bad965e7d09c35dfb8b38",
                   "version": "0.2.1"
@@ -3182,7 +3214,7 @@
                   "version": "0.1.0"
                 }
               ],
-              "version": "0.2.1"
+              "version": "0.2.2"
             }
           },
           "defaultChannel": "stable"
@@ -3254,7 +3286,7 @@
   "kind": "ExtensionIndex",
   "metadata": {
     "catalogId": "openeverest-official",
-    "generatedAt": "2026-12-02T13:59:36Z",
+    "generatedAt": "2026-12-03T23:23:55+03:00",
     "schemaVersion": "v1",
     "totalExtensions": 32
   }
