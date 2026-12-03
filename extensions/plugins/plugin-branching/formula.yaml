@@ -11,7 +11,6 @@ metadata:
     Create instant, writable branches of OpenEverest databases for development,
     testing, migration validation and AI-agent workflows. Branch, reset, restore
     and promote database state without cloning production infrastructure.
-    Commercial, gated extension provided by Solanica.
   categories:
     - database
     - development
@@ -23,10 +22,11 @@ metadata:
     - restore-point
     - rollback
     - ai-agents
-  homepage: https://solanica.io/docs/extensions/plugin-branching/overview
-  license: EULA
+  homepage: https://github.com/solanicaio/plugin-branching
+  sourceRepo: https://github.com/solanicaio/plugin-branching
+  license: Apache-2.0
   maturity: beta
-  access: gated
+  access: public
   maintainers:
     - name: "Solanica"
       email: "sales@solanica.io"
@@ -53,7 +53,15 @@ spec:
       - mariadb
       - mssql
 
-  gated:
-    provider: "Solanica"
-    contactUrl: "https://solanica.io/contact-us?utm_source=hub-plugin-branching"
-    instructions: "Commercial license required. Contact Solanica to request access, licensing, and private registry credentials."
+  artifacts:
+    chart:
+      defaultChannel: stable
+      channels:
+        stable:
+          ref: oci://ghcr.io/solanicaio/charts/plugin-branching
+          version: "0.2.1"
+
+  install:
+    helm:
+      releaseName: plugin-branching
+      namespace: everest-system
