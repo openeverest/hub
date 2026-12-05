@@ -50,7 +50,7 @@ spec:
       channels:
         stable:
           ref: oci://ghcr.io/openeverest/charts/provider-documentdb
-          version: "0.1.0"
+          version: "0.1.1"
 
   install:
     prerequisites:
