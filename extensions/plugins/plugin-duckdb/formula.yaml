@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../../../schemas/formula-v1.json
+apiVersion: hub.openeverest.io/v1
+kind: Extension
+
+metadata:
+  name: plugin-duckdb
+  type: plugin
+  displayName: "DuckDB"
+  icon: ./duckdb-icon.svg
+  description: |
+    On-demand DuckDB compute for DuckLake lakehouses. Adds a DuckDB Explorer
+    to instance pages to start read-only or writer endpoints, run SQL, import
+    PostgreSQL tables and inspect snapshot history. Applications can use the
+    client API or declare DuckDBJob resources. Early-stage: not for production
+    use.
+  categories:
+    - analytics
+    - lakehouse
+    - database
+  keywords:
+    - duckdb
+    - ducklake
+    - sql
+    - parquet
+    - analytics
+    - explorer
+  homepage: https://github.com/openeverest/plugin-duckdb
+  sourceRepo: https://github.com/openeverest/plugin-duckdb
+  license: Apache-2.0
+  maturity: alpha
+  maintainers:
+    - name: "OpenEverest Team"
+      email: "cncf-openeverest-maintainers@lists.cncf.io"
+      github: "openeverest"
+
+spec:
+  plugin:
+    contributes:
+      ui: true
+      backend: true
+      cli: false
+    extensionPoints:
+      - clusterDetailTab
+      - sidebarItem
+      - route
+
+  artifacts:
+    chart:
+      defaultChannel: stable
+      channels:
+        stable:
+          ref: oci://ghcr.io/openeverest/charts/plugin-duckdb
+          version: "0.1.0"
+
+  install:
+    helm:
+      releaseName: plugin-duckdb
+      namespace: everest-system
+      defaultValues:
+        openeverest:
+          enabled: true
