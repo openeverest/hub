@@ -119,6 +119,83 @@
         "chart": {
           "channels": {
             "stable": {
+              "head": "0.1.0",
+              "ref": "oci://ghcr.io/betterdb-inc/charts/betterdb-openeverest",
+              "releases": [
+                {
+                  "digest": "sha256:f681e07c0ea36cb82ba30b726d3b04c4aec011e2faf5a49e175e19b4322fa546",
+                  "kubeVersion": ">=1.32.0-0",
+                  "version": "0.1.0"
+                }
+              ],
+              "version": "0.1.0"
+            }
+          },
+          "defaultChannel": "stable"
+        }
+      },
+      "categories": [
+        "monitoring"
+      ],
+      "description": "Monitoring for Valkey instances in BetterDB Cloud or a self-hosted BetterDB: metrics history, slow commands and COMMANDLOG, clients, ACL log, cluster topology and keyspace analytics. Adds a BetterDB tab to Valkey instances; an in-cluster agent streams every node, read-only.",
+      "displayName": "BetterDB",
+      "health": "unknown",
+      "homepage": "https://betterdb.com",
+      "icon": "https://raw.githubusercontent.com/openeverest/hub/main/extensions/plugins/betterdb/icon.png",
+      "install": {
+        "helm": {
+          "namespace": "everest-system",
+          "releaseName": "betterdb-openeverest"
+        },
+        "prerequisites": [
+          {
+            "description": "A BetterDB Cloud workspace, or a self-hosted BetterDB Monitor (Docker or the betterdb-monitor chart) reachable from the cluster over wss.",
+            "installUrl": "https://docs.betterdb.com/install/openeverest",
+            "name": "BetterDB"
+          }
+        ]
+      },
+      "integration": null,
+      "keywords": [
+        "valkey",
+        "redis",
+        "monitoring",
+        "observability"
+      ],
+      "license": "Apache-2.0",
+      "maintainers": [
+        {
+          "email": "hello@betterdb.com",
+          "github": "BetterDB-inc",
+          "name": "BetterDB"
+        }
+      ],
+      "maturity": "alpha",
+      "name": "betterdb",
+      "plugin": {
+        "contributes": {
+          "backend": true,
+          "cli": false,
+          "ui": true
+        },
+        "extensionPoints": [
+          "clusterDetailTab",
+          "settingsPanel"
+        ]
+      },
+      "provider": null,
+      "publisher": "betterdb-inc",
+      "sourceRepo": "https://github.com/BetterDB-inc/monitor",
+      "thirdParty": true,
+      "type": "plugin",
+      "verified": false
+    },
+    {
+      "access": "public",
+      "artifacts": {
+        "chart": {
+          "channels": {
+            "stable": {
               "head": "0.2.1",
               "ref": "oci://ghcr.io/openeverest/charts/provider-cassandra",
               "releases": [
@@ -3385,8 +3462,8 @@
   "kind": "ExtensionIndex",
   "metadata": {
     "catalogId": "openeverest-official",
-    "generatedAt": "2026-12-08T18:34:53+03:00",
+    "generatedAt": "2026-12-08T20:08:00+03:00",
     "schemaVersion": "v1",
-    "totalExtensions": 33
+    "totalExtensions": 34
   }
 }
