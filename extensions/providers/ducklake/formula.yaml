@@ -1,0 +1,63 @@
+# yaml-language-server: $schema=../../../schemas/formula-v1.json
+apiVersion: hub.openeverest.io/v1
+kind: Extension
+
+metadata:
+  name: ducklake
+  type: provider
+  displayName: "DuckLake"
+  icon: ./ducklake-icon.svg
+  description: |
+    Durable DuckLake lakehouses as OpenEverest Instances. Tables live as
+    Parquet files in S3-compatible object storage, with a PostgreSQL catalog
+    provisioned on CloudNativePG. Pair it with the DuckDB plugin to query,
+    import and explore the data. Early-stage: not for production use.
+  categories:
+    - analytics
+    - lakehouse
+    - storage
+  keywords:
+    - ducklake
+    - duckdb
+    - lakehouse
+    - parquet
+    - analytics
+    - s3
+  homepage: https://github.com/openeverest/provider-ducklake
+  sourceRepo: https://github.com/openeverest/provider-ducklake
+  license: Apache-2.0
+  maturity: alpha
+  maintainers:
+    - name: "OpenEverest Team"
+      email: "cncf-openeverest-maintainers@lists.cncf.io"
+      github: "openeverest"
+
+spec:
+  provider:
+    providerName: ducklake
+    supportedEngines:
+      - ducklake
+
+  capabilities:
+    ha: false
+    monitoring: false
+    backups: true
+    pitr: true
+    encryption: false
+    topologies: ["default"]
+    versions: ["1.5"]
+    catalog: ["postgresql"]
+    objectStorage: ["s3"]
+
+  artifacts:
+    chart:
+      defaultChannel: stable
+      channels:
+        stable:
+          ref: oci://ghcr.io/openeverest/charts/provider-ducklake
+          version: "0.1.0"
+
+  install:
+    helm:
+      releaseName: provider-ducklake
+      namespace: everest-system
