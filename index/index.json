@@ -339,15 +339,19 @@
         "chart": {
           "channels": {
             "stable": {
-              "head": "0.1.0",
+              "head": "0.1.1",
               "ref": "oci://ghcr.io/openeverest/charts/provider-documentdb",
               "releases": [
+                {
+                  "digest": "sha256:1b3bf1a8cebe69907e1ac8970eb93c9f90bcc991518d123a0cdcc369203247b0",
+                  "version": "0.1.1"
+                },
                 {
                   "digest": "sha256:4c42c6405f1e499d073b8d7d97401a86a21a80c7a2fb1cb7e587374894d5fd05",
                   "version": "0.1.0"
                 }
               ],
-              "version": "0.1.0"
+              "version": "0.1.1"
             }
           },
           "defaultChannel": "stable"
@@ -3377,7 +3381,7 @@
   "kind": "ExtensionIndex",
   "metadata": {
     "catalogId": "openeverest-official",
-    "generatedAt": "2026-12-07T05:45:39Z",
+    "generatedAt": "2026-12-08T18:33:21+03:00",
     "schemaVersion": "v1",
     "totalExtensions": 33
   }
