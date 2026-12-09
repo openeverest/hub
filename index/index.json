@@ -1672,9 +1672,13 @@
         "chart": {
           "channels": {
             "stable": {
-              "head": "0.1.2",
+              "head": "0.1.3",
               "ref": "oci://ghcr.io/openeverest/charts/provider-neo4j",
               "releases": [
+                {
+                  "digest": "sha256:895243264b292641a17d28384b633bfc37c97e2ec7efaed74d9b4f5645ba027f",
+                  "version": "0.1.3"
+                },
                 {
                   "digest": "sha256:d90d9decdcb8449e306429be9a5496a50e16694ab6a11d31ee692b0323fbc5c4",
                   "version": "0.1.2"
@@ -1688,7 +1692,7 @@
                   "version": "0.1.0"
                 }
               ],
-              "version": "0.1.2"
+              "version": "0.1.3"
             }
           },
           "defaultChannel": "stable"
@@ -1854,9 +1858,13 @@
         "chart": {
           "channels": {
             "stable": {
-              "head": "0.7.2",
+              "head": "0.7.3",
               "ref": "oci://ghcr.io/openeverest/charts/provider-percona-postgresql",
               "releases": [
+                {
+                  "digest": "sha256:a431368eea4b01a941304bbdc76d9f51db7562b58d9a045c5e07a8f82f31904e",
+                  "version": "0.7.3"
+                },
                 {
                   "digest": "sha256:98eeb24069c0cfa231843609a307e2a9aeef620633c1f807066d423ed7238886",
                   "version": "0.7.2"
@@ -1902,7 +1910,7 @@
                   "version": "0.1.0"
                 }
               ],
-              "version": "0.7.2"
+              "version": "0.7.3"
             }
           },
           "defaultChannel": "stable"
@@ -3634,7 +3642,7 @@
   "kind": "ExtensionIndex",
   "metadata": {
     "catalogId": "openeverest-official",
-    "generatedAt": "2026-12-08T20:05:31Z",
+    "generatedAt": "2026-12-09T12:30:28+03:00",
     "schemaVersion": "v1",
     "totalExtensions": 36
   }
