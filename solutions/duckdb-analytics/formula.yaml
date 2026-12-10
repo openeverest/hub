@@ -1,0 +1,74 @@
+# yaml-language-server: $schema=../../schemas/solution-v1.json
+apiVersion: hub.openeverest.io/v1
+kind: Solution
+
+metadata:
+  name: duckdb-analytics
+  displayName: "DuckDB Analytics with DuckLake"
+  description: |
+    Install the DuckLake provider and DuckDB plugin as one guided analytics
+    stack, reusing compatible PostgreSQL catalog and S3 object-storage
+    infrastructure where it already exists.
+  categories:
+    - analytics
+    - lakehouse
+  keywords:
+    - duckdb
+    - ducklake
+    - s3
+    - analytics
+  icon: ./duckdb-analytics.svg
+  license: Apache-2.0
+  maturity: alpha
+  maintainers:
+    - name: "OpenEverest Team"
+      email: "cncf-openeverest-maintainers@lists.cncf.io"
+      github: "openeverest"
+
+spec:
+  requirements:
+    - id: postgres-catalog
+      displayName: PostgreSQL catalog
+      description: A PostgreSQL Instance that can host the DuckLake catalog.
+      capability: postgresql.instance
+      resourceKind: Instance
+      satisfiers:
+        - extensionRef:
+            type: provider
+            name: cloudnative-pg
+          description: Install the CloudNativePG provider if no compatible catalog provider exists.
+
+    - id: s3-object-storage
+      displayName: S3-compatible object storage
+      description: An S3-compatible BackupStorage for Parquet table data.
+      capability: object-storage.s3
+      resourceKind: BackupStorage
+      satisfiers:
+        - extensionRef:
+            type: provider
+            name: seaweedfs
+          description: Install the SeaweedFS provider to provision a supported S3 backend.
+
+  components:
+    - id: ducklake
+      displayName: DuckLake provider
+      description: Durable DuckLake catalog and table storage.
+      extensionRef:
+        type: provider
+        name: ducklake
+      role: required
+      requires:
+        - postgres-catalog
+        - s3-object-storage
+
+    - id: duckdb
+      displayName: DuckDB plugin
+      description: On-demand SQL endpoints, imports, and the Explorer UI.
+      extensionRef:
+        type: plugin
+        name: plugin-duckdb
+      role: required
+      dependsOn:
+        - ducklake
+      requires:
+        - s3-object-storage

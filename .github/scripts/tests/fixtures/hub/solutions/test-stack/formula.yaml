@@ -1,0 +1,31 @@
+apiVersion: hub.openeverest.io/v1
+kind: Solution
+metadata:
+  name: test-stack
+  displayName: Test Stack
+  description: A fixture solution composed of catalog extensions.
+  categories:
+    - test
+  keywords:
+    - test
+  icon: ./test-stack.svg
+  license: Apache-2.0
+  maintainers:
+    - github: openeverest
+spec:
+  requirements:
+    - id: storage
+      displayName: Object storage
+      capability: object-storage.s3
+      satisfiers:
+        - extensionRef:
+            type: provider
+            name: alpha
+  components:
+    - id: app
+      displayName: Application
+      extensionRef:
+        type: plugin
+        name: bravo
+      requires:
+        - storage
