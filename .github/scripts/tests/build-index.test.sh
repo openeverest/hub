@@ -130,6 +130,11 @@ echo "== Build"
 
 expect "build exits 0" "0" "$(build first)"
 expect "every formula is indexed" "11" "$(jq '.extensions | length' "$WORK/first.json")"
+expect "solutions are indexed separately" '["test-stack"]' \
+  "$(jq -c '.solutions | map(.name)' "$WORK/first.json")"
+expect "solution references are preserved" \
+  '{"capability":"object-storage.s3","component":"plugin:bravo","requirement":"provider:alpha"}' \
+  "$(jq -cS '.solutions[0] as $s | {capability: $s.requirements[0].capability, requirement: ($s.requirements[0].satisfiers[0].extensionRef.type + ":" + $s.requirements[0].satisfiers[0].extensionRef.name), component: ($s.components[0].extensionRef.type + ":" + $s.components[0].extensionRef.name)}' "$WORK/first.json")"
 expect "no hand-written compatibility is emitted" "0" \
   "$(jq '[.extensions[] | select(has("compatibility"))] | length' "$WORK/first.json")"
 expect "channel keeps ref and version, gains head" \

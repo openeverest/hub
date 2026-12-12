@@ -162,6 +162,59 @@ while IFS= read -r f; do
   fi
 done < <(find "${TYPE_DIRS[@]/#/$EXT_DIR/}" -mindepth 2 -maxdepth 2 -name formula.yaml 2>/dev/null)
 
+# 4. Solution recipes use a separate schema and never own Helm artifacts.
+SOL_DIR="${ROOT_DIR}/solutions"
+if [[ -d "$SOL_DIR" ]]; then
+  for solution_dir in "$SOL_DIR"/*/; do
+    [[ -d "$solution_dir" ]] || continue
+    dir_name=$(basename "$solution_dir")
+    rel_dir="solutions/$dir_name"
+    formula="$solution_dir/formula.yaml"
+    readme="$solution_dir/README.md"
+    [[ -f "$formula" ]] || fail "$rel_dir/ missing formula.yaml"
+    [[ -s "$readme" ]] || fail "$rel_dir/README.md is missing or empty"
+    if [[ -f "$formula" ]]; then
+      meta_name=$(yq -r '.metadata.name // ""' "$formula")
+      [[ "$meta_name" == "$dir_name" ]] \
+        || fail "$rel_dir/formula.yaml: metadata.name '$meta_name' must match directory name '$dir_name'"
+      icon_rel=$(yq -r '.metadata.icon // ""' "$formula")
+      [[ "$icon_rel" == ./* && "$icon_rel" != *..* && -f "$solution_dir/${icon_rel#./}" ]] \
+        || fail "$rel_dir/formula.yaml: metadata.icon '$icon_rel' does not exist"
+      if ! yq -o=json -I=0 . "$formula" | jq -e '
+        def acyclic($deps; $id; $stack):
+          if ($stack | index($id)) then false
+          else
+            all(($deps[$id] // [])[];
+              . as $dependency
+              | acyclic($deps; $dependency; $stack + [$id]))
+          end;
+        ([.spec.requirements[].id] + [.spec.components[].id]) as $ids
+        | ([.spec.requirements[].id] | sort) as $requirements
+        | ([.spec.components[].id] | sort) as $components
+        | (.spec.components | map({key: .id, value: (.dependsOn // [])}) | from_entries) as $dependencies
+        | (($ids | length) == ($ids | unique | length))
+          and all(.spec.requirements[]; ([.satisfiers[] | select(.default == true)] | length) <= 1)
+          and all(.spec.components[];
+            all((.dependsOn // [])[]; . as $id | $components | index($id))
+            and all((.requires // [])[]; . as $id | $requirements | index($id)))
+          and all($components[]; . as $id | acyclic($dependencies; $id; []))
+      ' >/dev/null; then
+        fail "$rel_dir/formula.yaml has duplicate IDs, multiple default satisfiers, unresolved dependencies, or dependency cycles"
+      fi
+      while IFS=: read -r type name; do
+        ref="extensions/${type}s/${name}/formula.yaml"
+        [[ -f "$ROOT_DIR/$ref" ]] || fail "$formula references missing extension $type:$name ($ref)"
+      done < <(
+        yq -o=json -I=0 '
+          [.spec.requirements[].satisfiers[].extensionRef,
+           .spec.components[].extensionRef]
+          | .[] | "\(.type):\(.name)"
+        ' "$formula" | jq -r .
+      )
+    fi
+  done
+fi
+
 if (( failures > 0 )); then
   printf '\n%d check(s) failed.\n' "$failures" >&2
   exit 1

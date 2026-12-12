@@ -6,6 +6,7 @@ on:
     paths:
       - 'extensions/**'
       - 'schemas/**'
+      - 'solutions/**'
       - '.github/scripts/build-index.sh'
       - '.github/scripts/lib/**'
       - '.github/workflows/build-index.yaml'

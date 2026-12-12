@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/openeverest/hub/main/schemas/solution-v1.json",
+  "title": "OpenEverest Extension Hub Solution (v1)",
+  "description": "A product-level workflow composed of reusable extension requirements and ordered extension components.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["apiVersion", "kind", "metadata", "spec"],
+  "properties": {
+    "apiVersion": { "const": "hub.openeverest.io/v1" },
+    "kind": { "const": "Solution" },
+    "metadata": { "$ref": "#/$defs/metadata" },
+    "spec": { "$ref": "#/$defs/spec" }
+  },
+  "$defs": {
+    "dns1123Label": {
+      "type": "string",
+      "pattern": "^[a-z0-9]([a-z0-9-]*[a-z0-9])?$",
+      "minLength": 1,
+      "maxLength": 63
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "displayName", "description", "icon", "license", "maintainers"],
+      "properties": {
+        "name": { "$ref": "#/$defs/dns1123Label" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 800 },
+        "categories": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "keywords": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "icon": { "type": "string", "minLength": 1 },
+        "license": { "type": "string", "minLength": 1 },
+        "maturity": { "enum": ["alpha", "beta", "stable", "deprecated"] },
+        "maintainers": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["github"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "email": { "type": "string", "format": "email" },
+              "github": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    },
+    "extensionRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "name"],
+      "properties": {
+        "type": { "enum": ["provider", "plugin", "integration"] },
+        "name": { "$ref": "#/$defs/dns1123Label" }
+      }
+    },
+    "satisfier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["extensionRef"],
+      "properties": {
+        "extensionRef": { "$ref": "#/$defs/extensionRef" },
+        "default": { "type": "boolean" },
+        "description": { "type": "string", "minLength": 1 }
+      }
+    },
+    "requirement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "displayName", "capability", "satisfiers"],
+      "properties": {
+        "id": { "$ref": "#/$defs/dns1123Label" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "capability": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$",
+          "description": "Stable capability identifier shared by solutions, for example object-storage.s3."
+        },
+        "resourceKind": { "type": "string", "minLength": 1 },
+        "satisfiers": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/satisfier" }
+        }
+      }
+    },
+    "component": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "displayName", "extensionRef"],
+      "properties": {
+        "id": { "$ref": "#/$defs/dns1123Label" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "extensionRef": { "$ref": "#/$defs/extensionRef" },
+        "role": { "enum": ["required", "optional", "companion"] },
+        "dependsOn": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/dns1123Label" },
+          "uniqueItems": true
+        },
+        "requires": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/dns1123Label" },
+          "uniqueItems": true
+        }
+      }
+    },
+    "spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requirements", "components"],
+      "properties": {
+        "requirements": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/requirement" }
+        },
+        "components": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/component" }
+        }
+      }
+    }
+  }
+}
