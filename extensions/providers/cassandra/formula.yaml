@@ -46,7 +46,7 @@ spec:
       channels:
         stable:
           ref: oci://ghcr.io/openeverest/charts/provider-cassandra
-          version: "0.2.1"
+          version: "0.2.2"
   install:
     helm:
       releaseName: provider-cassandra

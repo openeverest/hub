@@ -59,7 +59,7 @@ spec:
       channels:
         stable:
           ref: oci://ghcr.io/solanicaio/charts/plugin-branching
-          version: "0.2.1"
+          version: "0.2.2"
 
   install:
     helm:
