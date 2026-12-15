@@ -308,9 +308,13 @@
         "chart": {
           "channels": {
             "stable": {
-              "head": "0.4.6",
+              "head": "0.4.7",
               "ref": "oci://ghcr.io/openeverest/charts/provider-cloudnative-pg",
               "releases": [
+                {
+                  "digest": "sha256:a2aeef53e34dc95ed3ea4e728458693c726dceea859fcbabd2250fb61e5f40a8",
+                  "version": "0.4.7"
+                },
                 {
                   "digest": "sha256:be2d8ea7ee145671e2fbdd359baf74e1cd8ce45d76a30f1d39cd2254e3e7646c",
                   "version": "0.4.6"
@@ -348,7 +352,7 @@
                   "version": "0.3.4"
                 }
               ],
-              "version": "0.4.6"
+              "version": "0.4.7"
             }
           },
           "defaultChannel": "stable"
@@ -3697,7 +3701,7 @@
   "kind": "ExtensionIndex",
   "metadata": {
     "catalogId": "openeverest-official",
-    "generatedAt": "2026-12-15T12:03:10+03:00",
+    "generatedAt": "2026-12-15T12:10:22+03:00",
     "schemaVersion": "v1",
     "totalExtensions": 36
   }
