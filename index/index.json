@@ -706,6 +706,89 @@
         "chart": {
           "channels": {
             "stable": {
+              "head": "0.1.0",
+              "ref": "oci://ghcr.io/kividbio/openeverest-provider-kividb-chart",
+              "releases": [
+                {
+                  "digest": "sha256:1a6be532f9b9db09afd7d490cfd33b172fb4f0e75f58653e550f6ed32801b863",
+                  "kubeVersion": ">=1.25.0-0",
+                  "version": "0.1.0"
+                }
+              ],
+              "version": "0.1.0"
+            }
+          },
+          "defaultChannel": "stable"
+        }
+      },
+      "capabilities": {
+        "backups": true,
+        "encryption": true,
+        "ha": true,
+        "monitoring": true,
+        "pitr": false,
+        "sharding": true,
+        "topologies": [
+          "replication",
+          "sharded"
+        ],
+        "versions": [
+          "1.2",
+          "1.3"
+        ]
+      },
+      "categories": [
+        "database",
+        "kividb"
+      ],
+      "description": "KiviDB, a multi-threaded Redis-compatible database written in Rust, run\nthrough kividb-operator. Replicated and sharded clusters, snapshot backups\nwith restore into a new instance, TLS, engine variants (Lua, TLS, full)\nand metrics.\n",
+      "displayName": "KiviDB",
+      "health": "unknown",
+      "homepage": "https://github.com/kividbio/openeverest-provider-kividb",
+      "icon": "https://raw.githubusercontent.com/openeverest/hub/main/extensions/providers/kividb/kividb_icon.png",
+      "install": {
+        "helm": {
+          "namespace": "everest-system",
+          "releaseName": "provider-kividb"
+        }
+      },
+      "integration": null,
+      "keywords": [
+        "kividb",
+        "key-value",
+        "cache",
+        "redis-compatible",
+        "vector-search"
+      ],
+      "license": "Apache-2.0",
+      "maintainers": [
+        {
+          "email": "support@kividb.io",
+          "github": "kividbio",
+          "name": "KiviDB"
+        }
+      ],
+      "maturity": "alpha",
+      "name": "kividb",
+      "plugin": null,
+      "provider": {
+        "providerName": "kividb",
+        "supportedEngines": [
+          "kividb"
+        ]
+      },
+      "publisher": "kividbio",
+      "sourceRepo": "https://github.com/kividbio/openeverest-provider-kividb",
+      "thirdParty": true,
+      "type": "provider",
+      "verified": false
+    },
+    {
+      "access": "public",
+      "artifacts": {
+        "chart": {
+          "channels": {
+            "stable": {
               "head": "0.6.0",
               "ref": "oci://ghcr.io/openeverest/charts/provider-kserve",
               "releases": [
@@ -3705,8 +3788,8 @@
   "kind": "ExtensionIndex",
   "metadata": {
     "catalogId": "openeverest-official",
-    "generatedAt": "2026-12-15T16:16:21Z",
+    "generatedAt": "2026-12-16T14:09:55+03:00",
     "schemaVersion": "v1",
-    "totalExtensions": 36
+    "totalExtensions": 37
   }
 }
