@@ -18,7 +18,7 @@ SQL, import data and explore tables.
 - Catalog backups and point-in-time recovery; restore creates a new lakehouse
 - Table inventory and report-first maintenance operations
 
-> Early-stage (0.1.0): evaluated against SeaweedFS and a pinned MinIO release.
+> Early-stage (0.1.1): evaluated against SeaweedFS and a pinned MinIO release.
 > Not for production use.
 
 ## Prerequisites
@@ -37,6 +37,6 @@ SQL, import data and explore tables.
 ```bash
 helm install provider-ducklake \
   oci://ghcr.io/openeverest/charts/provider-ducklake \
-  --version 0.1.0 \
+  --version 0.1.1 \
   --namespace everest-system
 ```
