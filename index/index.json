@@ -536,16 +536,21 @@
         "chart": {
           "channels": {
             "stable": {
-              "head": "0.1.0",
+              "head": "0.1.1",
               "ref": "oci://ghcr.io/openeverest/charts/provider-ducklake",
               "releases": [
+                {
+                  "digest": "sha256:1eb6c8c72b5c811c4fdcfeae3bfeb1739ef6b658bb9216e5d6abaf2e8c5616e2",
+                  "kubeVersion": ">=1.32.0-0",
+                  "version": "0.1.1"
+                },
                 {
                   "digest": "sha256:eeb0a753895714fc9a47b36c849c1fa215169bade13c76b5f4b2ebcf310056c0",
                   "kubeVersion": ">=1.32.0-0",
                   "version": "0.1.0"
                 }
               ],
-              "version": "0.1.0"
+              "version": "0.1.1"
             }
           },
           "defaultChannel": "stable"
@@ -3811,7 +3816,7 @@
   "kind": "ExtensionIndex",
   "metadata": {
     "catalogId": "openeverest-official",
-    "generatedAt": "2026-12-17T19:46:47+03:00",
+    "generatedAt": "2026-12-17T20:19:17+03:00",
     "schemaVersion": "v1",
     "totalExtensions": 37
   }
