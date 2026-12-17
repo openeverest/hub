@@ -21,7 +21,7 @@ touching the tables.
 - Access follows OpenEverest users and grants
   ([`plugin-user-management`](../plugin-user-management/))
 
-> Early-stage (0.1.0). Not for production use.
+> Early-stage (0.1.2). Not for production use.
 
 ## Source
 
@@ -30,12 +30,14 @@ touching the tables.
 
 ## Install (manual)
 
-Install the DuckLake provider first to get lakehouses to explore.
+Install the [DuckLake provider](../../providers/ducklake/) first to get
+lakehouses to explore. The chart can also run without OpenEverest, but the
+complete analytics stack requires both extensions.
 
 ```bash
 helm install plugin-duckdb \
   oci://ghcr.io/openeverest/charts/plugin-duckdb \
-  --version 0.1.0 \
+  --version 0.1.2 \
   --namespace everest-system \
   --set openeverest.enabled=true
 ```
