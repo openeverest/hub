@@ -53,6 +53,10 @@ spec:
           version: "0.1.2"
 
   install:
+    prerequisites:
+      - name: provider-ducklake
+        description: "Install the DuckLake provider and create a DuckLake Instance for the complete OpenEverest analytics stack. The chart can still be used standalone."
+        installUrl: https://github.com/openeverest/provider-ducklake
     helm:
       releaseName: plugin-duckdb
       namespace: everest-system
