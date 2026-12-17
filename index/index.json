@@ -584,7 +584,23 @@
         "helm": {
           "namespace": "everest-system",
           "releaseName": "provider-ducklake"
-        }
+        },
+        "prerequisites": [
+          {
+            "description": "A CloudNativePG-backed PostgreSQL Instance is required for the DuckLake catalog. An existing compatible Instance can be reused.",
+            "installUrl": "https://github.com/openeverest/provider-cloudnative-pg",
+            "name": "cloudnative-pg"
+          },
+          {
+            "description": "An S3-compatible OpenEverest BackupStorage is required for retained Parquet data. Only the backend capabilities advertised by the provider are supported.",
+            "name": "S3 BackupStorage"
+          },
+          {
+            "description": "Install the DuckDB plugin to create compute endpoints and query the DuckLake Instance.",
+            "installUrl": "https://github.com/openeverest/plugin-duckdb",
+            "name": "plugin-duckdb"
+          }
+        ]
       },
       "integration": null,
       "keywords": [
@@ -2711,7 +2727,14 @@
           },
           "namespace": "everest-system",
           "releaseName": "plugin-duckdb"
-        }
+        },
+        "prerequisites": [
+          {
+            "description": "Install the DuckLake provider and create a DuckLake Instance for the complete OpenEverest analytics stack. The chart can still be used standalone.",
+            "installUrl": "https://github.com/openeverest/provider-ducklake",
+            "name": "provider-ducklake"
+          }
+        ]
       },
       "integration": null,
       "keywords": [
@@ -3788,7 +3811,7 @@
   "kind": "ExtensionIndex",
   "metadata": {
     "catalogId": "openeverest-official",
-    "generatedAt": "2026-12-16T11:10:27Z",
+    "generatedAt": "2026-12-17T19:46:47+03:00",
     "schemaVersion": "v1",
     "totalExtensions": 37
   }
