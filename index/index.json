@@ -123,9 +123,14 @@
         "chart": {
           "channels": {
             "stable": {
-              "head": "0.1.1",
+              "head": "0.2.0",
               "ref": "oci://ghcr.io/betterdb-inc/charts/betterdb-openeverest",
               "releases": [
+                {
+                  "digest": "sha256:1ee58855543659e4dcb45b4e4d8b3aad082b6389852b9d3db146e118d67e52fb",
+                  "kubeVersion": ">=1.32.0-0",
+                  "version": "0.2.0"
+                },
                 {
                   "digest": "sha256:3baa16fa9c6f843789c64451bf0a46064ededd9f7ad21cd2ea56140d32149ddb",
                   "kubeVersion": ">=1.32.0-0",
@@ -137,7 +142,7 @@
                   "version": "0.1.0"
                 }
               ],
-              "version": "0.1.1"
+              "version": "0.2.0"
             }
           },
           "defaultChannel": "stable"
@@ -727,16 +732,21 @@
         "chart": {
           "channels": {
             "stable": {
-              "head": "0.1.0",
+              "head": "0.1.1",
               "ref": "oci://ghcr.io/kividbio/openeverest-provider-kividb-chart",
               "releases": [
+                {
+                  "digest": "sha256:b08ade2100fa0919cd5721ab5b686f3e0b1591e7f8ca45b82c00414f56cf91b4",
+                  "kubeVersion": ">=1.25.0-0",
+                  "version": "0.1.1"
+                },
                 {
                   "digest": "sha256:1a6be532f9b9db09afd7d490cfd33b172fb4f0e75f58653e550f6ed32801b863",
                   "kubeVersion": ">=1.25.0-0",
                   "version": "0.1.0"
                 }
               ],
-              "version": "0.1.0"
+              "version": "0.1.1"
             }
           },
           "defaultChannel": "stable"
@@ -3096,9 +3106,13 @@
         "chart": {
           "channels": {
             "stable": {
-              "head": "0.1.3",
+              "head": "0.1.4",
               "ref": "oci://ghcr.io/openeverest/charts/plugin-migrations",
               "releases": [
+                {
+                  "digest": "sha256:01622eed0a430ca747905c20935edc1871d59d0396ca8ec9f0a1248d33505c04",
+                  "version": "0.1.4"
+                },
                 {
                   "digest": "sha256:985fd6645ee505b5dd4101d35a5a638733a5f77349611ab5ed5d940a90873511",
                   "version": "0.1.3"
@@ -3116,7 +3130,7 @@
                   "version": "0.1.0"
                 }
               ],
-              "version": "0.1.3"
+              "version": "0.1.4"
             }
           },
           "defaultChannel": "stable"
@@ -3816,7 +3830,7 @@
   "kind": "ExtensionIndex",
   "metadata": {
     "catalogId": "openeverest-official",
-    "generatedAt": "2026-12-17T20:19:17+03:00",
+    "generatedAt": "2026-12-17T21:11:42+03:00",
     "schemaVersion": "v1",
     "totalExtensions": 37
   }
