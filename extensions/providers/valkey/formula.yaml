@@ -45,7 +45,7 @@ spec:
       channels:
         stable:
           ref: oci://ghcr.io/openeverest/charts/provider-valkey
-          version: "0.2.2"
+          version: "0.3.0"
   install:
     helm:
       releaseName: provider-valkey
