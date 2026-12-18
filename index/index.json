@@ -2135,9 +2135,13 @@
         "chart": {
           "channels": {
             "stable": {
-              "head": "0.6.1",
+              "head": "0.6.2",
               "ref": "oci://ghcr.io/openeverest/charts/provider-percona-server-mongodb",
               "releases": [
+                {
+                  "digest": "sha256:103589c54b9bb99cb2e020420e11acb3810ae32e43f9ee625c076b146c879e21",
+                  "version": "0.6.2"
+                },
                 {
                   "digest": "sha256:633e6333b4a78b603461642f913075ca858474eea5abb9270f8869fcddb488eb",
                   "version": "0.6.1"
@@ -2167,7 +2171,7 @@
                   "version": "0.2.0"
                 }
               ],
-              "version": "0.6.1"
+              "version": "0.6.2"
             }
           },
           "defaultChannel": "stable"
@@ -3845,7 +3849,7 @@
   "kind": "ExtensionIndex",
   "metadata": {
     "catalogId": "openeverest-official",
-    "generatedAt": "2026-12-18T16:02:02+03:00",
+    "generatedAt": "2026-12-18T19:31:17+03:00",
     "schemaVersion": "v1",
     "totalExtensions": 37
   }
