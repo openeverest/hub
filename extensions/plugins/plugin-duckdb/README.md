@@ -21,7 +21,7 @@ touching the tables.
 - Access follows OpenEverest users and grants
   ([`plugin-user-management`](../plugin-user-management/))
 
-> Early-stage (0.1.3). Not for production use.
+> Early-stage (0.1.4). Not for production use.
 
 ## Source
 
@@ -37,7 +37,7 @@ complete analytics stack requires both extensions.
 ```bash
 helm install plugin-duckdb \
   oci://ghcr.io/openeverest/charts/plugin-duckdb \
-  --version 0.1.3 \
+  --version 0.1.4 \
   --namespace everest-system \
   --set openeverest.enabled=true
 ```
