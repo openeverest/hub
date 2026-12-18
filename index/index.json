@@ -2614,9 +2614,13 @@
         "chart": {
           "channels": {
             "stable": {
-              "head": "0.2.2",
+              "head": "0.2.3",
               "ref": "oci://ghcr.io/solanicaio/charts/plugin-branching",
               "releases": [
+                {
+                  "digest": "sha256:e19ed17186ed743931cad7c751984407c26ee7a0eca3812ede6e7bff7ef4a1a8",
+                  "version": "0.2.3"
+                },
                 {
                   "digest": "sha256:aed625b0133b9efe0fb42de762eb783d98702d41800502c396600a77c5b214ea",
                   "version": "0.2.2"
@@ -2630,7 +2634,7 @@
                   "version": "0.2.0"
                 }
               ],
-              "version": "0.2.2"
+              "version": "0.2.3"
             }
           },
           "defaultChannel": "stable"
@@ -3853,7 +3857,7 @@
   "kind": "ExtensionIndex",
   "metadata": {
     "catalogId": "openeverest-official",
-    "generatedAt": "2026-12-18T19:35:14+03:00",
+    "generatedAt": "2026-12-18T19:36:32+03:00",
     "schemaVersion": "v1",
     "totalExtensions": 37
   }
