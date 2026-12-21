@@ -830,9 +830,14 @@
         "chart": {
           "channels": {
             "stable": {
-              "head": "0.6.0",
+              "head": "0.7.0",
               "ref": "oci://ghcr.io/openeverest/charts/provider-kserve",
               "releases": [
+                {
+                  "contractVersion": "2.0.0-alpha.2",
+                  "digest": "sha256:13ebfa8d9e275efead08439d14e46b336af14844cc2cfa61c2f9822eafb07c18",
+                  "version": "0.7.0"
+                },
                 {
                   "digest": "sha256:467d44ba2c736ae2096c5d8aa789b6ba28160685da66efec950024d99a247ac1",
                   "version": "0.6.0"
@@ -902,7 +907,7 @@
                   "version": "0.1.0"
                 }
               ],
-              "version": "0.6.0"
+              "version": "0.7.0"
             }
           },
           "defaultChannel": "stable"
@@ -1327,15 +1332,20 @@
         "chart": {
           "channels": {
             "stable": {
-              "head": "0.1.1",
+              "head": "0.1.2",
               "ref": "oci://ghcr.io/openeverest/charts/monitoring-otel",
               "releases": [
+                {
+                  "contractVersion": "2.0.0-alpha.2",
+                  "digest": "sha256:396110d83f97fa9f0ad3b2425b8b8f6be044e76f9878336108b0f371f99a2e3b",
+                  "version": "0.1.2"
+                },
                 {
                   "digest": "sha256:f2cd0d7b0a32f2d93acbe4e8b2188d88792d14712cc7b66d7ebde450a9ae1821",
                   "version": "0.1.1"
                 }
               ],
-              "version": "0.1.1"
+              "version": "0.1.2"
             }
           },
           "defaultChannel": "stable"
@@ -3887,7 +3897,7 @@
   "kind": "ExtensionIndex",
   "metadata": {
     "catalogId": "openeverest-official",
-    "generatedAt": "2026-12-20T05:44:39Z",
+    "generatedAt": "2026-12-21T22:41:51+03:00",
     "schemaVersion": "v1",
     "totalExtensions": 37
   }
