@@ -72,3 +72,13 @@ spec:
         - ducklake
       requires:
         - s3-object-storage
+
+    - id: user-management
+      displayName: User Management plugin
+      description: Grants users access to DuckDB from the Instance's Access tab.
+      extensionRef:
+        type: plugin
+        name: plugin-user-management
+      role: required
+      dependsOn:
+        - ducklake
