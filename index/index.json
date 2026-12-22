@@ -3897,8 +3897,102 @@
   "kind": "ExtensionIndex",
   "metadata": {
     "catalogId": "openeverest-official",
-    "generatedAt": "2026-12-21T19:42:46Z",
+    "generatedAt": "2026-12-22T16:56:27+03:00",
     "schemaVersion": "v1",
-    "totalExtensions": 37
-  }
+    "totalExtensions": 37,
+    "totalSolutions": 1
+  },
+  "solutions": [
+    {
+      "categories": [
+        "analytics",
+        "lakehouse"
+      ],
+      "components": [
+        {
+          "description": "Durable DuckLake catalog and table storage.",
+          "displayName": "DuckLake provider",
+          "extensionRef": {
+            "name": "ducklake",
+            "type": "provider"
+          },
+          "id": "ducklake",
+          "requires": [
+            "postgres-catalog",
+            "s3-object-storage"
+          ],
+          "role": "required"
+        },
+        {
+          "dependsOn": [
+            "ducklake"
+          ],
+          "description": "On-demand SQL endpoints, imports, and the Explorer UI.",
+          "displayName": "DuckDB plugin",
+          "extensionRef": {
+            "name": "plugin-duckdb",
+            "type": "plugin"
+          },
+          "id": "duckdb",
+          "requires": [
+            "s3-object-storage"
+          ],
+          "role": "required"
+        }
+      ],
+      "description": "Install the DuckLake provider and DuckDB plugin as one guided analytics\nstack, reusing compatible PostgreSQL catalog and S3 object-storage\ninfrastructure where it already exists.\n",
+      "displayName": "DuckDB Analytics with DuckLake",
+      "icon": "https://raw.githubusercontent.com/openeverest/hub/main/solutions/duckdb-analytics/duckdb-analytics.svg",
+      "keywords": [
+        "duckdb",
+        "ducklake",
+        "s3",
+        "analytics"
+      ],
+      "license": "Apache-2.0",
+      "maintainers": [
+        {
+          "email": "cncf-openeverest-maintainers@lists.cncf.io",
+          "github": "openeverest",
+          "name": "OpenEverest Team"
+        }
+      ],
+      "maturity": "alpha",
+      "name": "duckdb-analytics",
+      "requirements": [
+        {
+          "capability": "postgresql.instance",
+          "description": "A PostgreSQL Instance that can host the DuckLake catalog.",
+          "displayName": "PostgreSQL catalog",
+          "id": "postgres-catalog",
+          "resourceKind": "Instance",
+          "satisfiers": [
+            {
+              "description": "Install the CloudNativePG provider if no compatible catalog provider exists.",
+              "extensionRef": {
+                "name": "cloudnative-pg",
+                "type": "provider"
+              }
+            }
+          ]
+        },
+        {
+          "capability": "object-storage.s3",
+          "description": "An S3-compatible BackupStorage for Parquet table data.",
+          "displayName": "S3-compatible object storage",
+          "id": "s3-object-storage",
+          "resourceKind": "BackupStorage",
+          "satisfiers": [
+            {
+              "description": "Install the SeaweedFS provider to provision a supported S3 backend.",
+              "extensionRef": {
+                "name": "seaweedfs",
+                "type": "provider"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }
