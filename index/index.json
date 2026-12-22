@@ -2767,9 +2767,19 @@
         "chart": {
           "channels": {
             "stable": {
-              "head": "0.1.4",
+              "head": "0.1.6",
               "ref": "oci://ghcr.io/openeverest/charts/plugin-duckdb",
               "releases": [
+                {
+                  "digest": "sha256:07c64f712314838306ce4e26fa0b25410e02bf8b949f835d35f829b27d4ae0e6",
+                  "kubeVersion": ">=1.32.0-0",
+                  "version": "0.1.6"
+                },
+                {
+                  "digest": "sha256:b84580435accab526c8f0626024288ebf0be99895f82cd46ed3f11a7171c5ea9",
+                  "kubeVersion": ">=1.32.0-0",
+                  "version": "0.1.5"
+                },
                 {
                   "digest": "sha256:625510dbe6f0e5c8a02a6437baa9a022010e188843652e20cac5e93221fa9722",
                   "kubeVersion": ">=1.32.0-0",
@@ -2796,7 +2806,7 @@
                   "version": "0.1.0"
                 }
               ],
-              "version": "0.1.4"
+              "version": "0.1.6"
             }
           },
           "defaultChannel": "stable"
@@ -3416,9 +3426,13 @@
         "chart": {
           "channels": {
             "stable": {
-              "head": "0.3.0",
+              "head": "0.3.1",
               "ref": "oci://ghcr.io/openeverest/charts/plugin-user-management",
               "releases": [
+                {
+                  "digest": "sha256:ac47e06187886e03a67e446495fb9a4a9856179e2fb237aac167c60680e72292",
+                  "version": "0.3.1"
+                },
                 {
                   "digest": "sha256:668ec70a3c1b0aa903186445f7016eb6b8786df96e0d4ee6b485de58081c6c19",
                   "version": "0.3.0"
@@ -3480,7 +3494,7 @@
                   "version": "0.1.0"
                 }
               ],
-              "version": "0.3.0"
+              "version": "0.3.1"
             }
           },
           "defaultChannel": "stable"
@@ -3922,7 +3936,7 @@
   "kind": "ExtensionIndex",
   "metadata": {
     "catalogId": "openeverest-official",
-    "generatedAt": "2026-12-22T23:04:40+03:00",
+    "generatedAt": "2026-12-22T23:11:47+03:00",
     "schemaVersion": "v1",
     "totalExtensions": 37,
     "totalSolutions": 1
