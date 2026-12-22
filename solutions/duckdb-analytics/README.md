@@ -13,5 +13,10 @@ extension keeps its own chart, version, upgrade, and uninstall lifecycle.
 - `object-storage.s3`: an S3-compatible `BackupStorage` that can be supplied
   by existing infrastructure or an object-storage provider such as SeaweedFS.
 
+The guided plan lists matching namespace/name identities. Existing objects must
+be ready before dependent components can be applied. Installing CNPG or
+SeaweedFS only installs those providers; users still create and select the
+`Instance` or `BackupStorage` separately.
+
 The capability-oriented requirement model is intended for reuse by other
 solutions, including Milvus and future workloads that consume S3.

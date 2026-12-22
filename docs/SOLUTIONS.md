@@ -21,10 +21,16 @@ The same requirement model can serve different products. For example, DuckLake
 and Milvus solutions can both consume an `object-storage.s3` requirement while
 offering different provider/plugin components.
 
-## Spike boundary
+## Guided-install boundary
 
-The initial Plugin Hub implementation creates and retries an install plan. It
-does not infer that a Kubernetes `Instance` or `BackupStorage` already satisfies
-a capability, provision resources, or guarantee transactional rollback across
-releases. Those are follow-up phases after the generic solution contract is
-validated.
+Plugin Hub discovers concrete `Instance` and `BackupStorage` candidates for the
+capabilities it supports, reports their readiness, and requires a selected
+identity when the user chooses existing infrastructure. The first supported
+capabilities are `postgresql.instance` and `object-storage.s3`.
+
+Installing a provider satisfier and preparing its resource remain separate:
+the plan can retry the provider's Helm action, but it does not claim that the
+extension installation itself creates a ready resource. A solution is still a
+client-guided sequence of ordinary Helm operations; there is no umbrella chart,
+resource provisioner, transactional rollback, or server-side resumable
+executor.
