@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
-# Generate index/index.json by reading every
-# extensions/{providers,plugins,integrations}/*/formula.yaml and the OCI
-# repository of every chart they point at.
+# Generate index/index.json by reading extension formulas, solution recipes, and
+# the OCI repository of every extension chart the catalog points at.
 #
 # Output shape follows spec 005 §4.4. Phase-1 entries set verified=false and
 # health=unknown (no healthcheck workflow yet).
@@ -65,6 +64,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 LIB_DIR="${SCRIPT_DIR}/lib"
 ROOT_DIR="${HUB_ROOT_DIR:-$(cd "${SCRIPT_DIR}/../.." && pwd)}"
 EXT_DIR="${ROOT_DIR}/extensions"
+SOL_DIR="${ROOT_DIR}/solutions"
 
 STRICT=false
 OUT_PATH=""
@@ -276,6 +276,39 @@ for f in "${formulas[@]}"; do
   files+=("$(jq -c --arg file "$rel_path" '{(.name): $file}' <<< "$entry")")
 done
 
+mapfile -t solution_formulas < <(
+  find "$SOL_DIR" -mindepth 2 -maxdepth 2 -name formula.yaml 2>/dev/null | sort
+)
+solution_entries=()
+for f in "${solution_formulas[@]}"; do
+  rel_path="${f#${ROOT_DIR}/}"
+  rel_dir="${rel_path%/formula.yaml}"
+  solution=$(yq -o=json -I=0 '
+    {
+      "name":         .metadata.name,
+      "displayName":  .metadata.displayName,
+      "description":  .metadata.description,
+      "categories":   (.metadata.categories // []),
+      "keywords":     (.metadata.keywords // []),
+      "icon":         (.metadata.icon // ""),
+      "license":      .metadata.license,
+      "maturity":     (.metadata.maturity // "alpha"),
+      "maintainers":  (.metadata.maintainers // []),
+      "requirements": (.spec.requirements // []),
+      "components":   (.spec.components // [])
+    }
+  ' "$f" | jq -c \
+    --arg base "$HUB_RAW_BASE_URL" \
+    --arg dir "$rel_dir" '
+      if (.icon == "" or .icon == null) then .icon = ""
+      elif (.icon | test("^https?://")) then .
+      else .icon = ($base + "/" + $dir + "/" + (.icon | sub("^\\./"; "")))
+      end
+    ')
+  solution_entries+=("$solution")
+done
+printf '%s\n' "${solution_entries[@]}" > "$WORK_DIR/solutions.json"
+
 printf '%s\n' "${files[@]}" | jq -s 'add // {}' > "$WORK_DIR/files.json"
 # Record who publishes each entry; see lib/publisher.jq.
 printf '%s\n' "${entries[@]}" \
@@ -351,7 +384,8 @@ index_json=$(jq -n --sort-keys \
   --arg catalogId "openeverest-official" \
   --arg generatedAt "$generated_at" \
   --arg schemaVersion "v1" \
-  --slurpfile assembled "$WORK_DIR/assembled.json" '
+  --slurpfile assembled "$WORK_DIR/assembled.json" \
+  --slurpfile solutions "$WORK_DIR/solutions.json" '
     $assembled[0].extensions as $extensions
     | {
         apiVersion: $apiVersion,
@@ -360,9 +394,11 @@ index_json=$(jq -n --sort-keys \
           catalogId:        $catalogId,
           generatedAt:      $generatedAt,
           schemaVersion:    $schemaVersion,
-          totalExtensions:  ($extensions | length)
+          totalExtensions:  ($extensions | length),
+          totalSolutions:   ($solutions | length)
         },
-        extensions: ($extensions | sort_by(.name))
+        extensions: ($extensions | sort_by(.name)),
+        solutions: ($solutions | sort_by(.name))
       }
   ')
 
@@ -371,7 +407,7 @@ if [[ "$OUT_PATH" == "-" ]]; then
 else
   mkdir -p "$(dirname "$OUT_PATH")"
   printf '%s\n' "$index_json" > "$OUT_PATH"
-  printf 'Wrote %s (%d extensions)\n' "$OUT_PATH" "${#entries[@]}" >&2
+  printf 'Wrote %s (%d extensions, %d solutions)\n' "$OUT_PATH" "${#entries[@]}" "${#solution_entries[@]}" >&2
 fi
 
 if (( errors > 0 )); then

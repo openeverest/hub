@@ -9,6 +9,9 @@ The central, community-driven catalog of installable extensions for
   (see [spec 003](https://github.com/openeverest/specs/blob/main/specs/003-generic-plugins.md)).
 - **Integrations** — connections between OpenEverest and an external system,
   such as a monitoring backend (PMM, Prometheus, Coroot).
+- **Solutions** — product-level recipes that compose reusable extension
+  requirements and components without creating an umbrella Helm release (see
+  [Solutions](docs/SOLUTIONS.md)).
 
 This repository follows the **formula / pointer** model: each entry under
 `extensions/` is a small YAML file pointing at an OCI artifact (Helm chart)
@@ -78,6 +81,11 @@ hub/
 │   │       ├── formula.yaml
 │   │       ├── README.md
 │   │       └── logo.svg          # optional
+├── solutions/
+│   └── <name>/
+│       ├── formula.yaml
+│       ├── README.md
+│       └── logo.svg
 │   └── _template/                # copy this when submitting a new extension
 │       └── formula.yaml
 ├── schemas/

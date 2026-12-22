@@ -5,6 +5,7 @@ on:
     paths:
       - 'extensions/**'
       - 'schemas/**'
+      - 'solutions/**'
       - '.github/scripts/**'
       - '.github/workflows/validate.yaml'
 
@@ -47,6 +48,23 @@ jobs:
             fi
             echo "::endgroup::"
           done < <(find extensions -mindepth 2 -name formula.yaml 2>/dev/null | sort)
+          exit "$rc"
+
+      - name: Validate every solution formula against the schema
+        run: |
+          set -euo pipefail
+          rc=0
+          while IFS= read -r f; do
+            echo "::group::$f"
+            if ! npx --no-install ajv validate \
+                  --spec=draft2020 \
+                  -c ajv-formats \
+                  -s schemas/solution-v1.json \
+                  -d "$f"; then
+              rc=1
+            fi
+            echo "::endgroup::"
+          done < <(find solutions -mindepth 2 -name formula.yaml 2>/dev/null | sort)
           exit "$rc"
 
       - name: Lint extension directory structure
@@ -97,4 +115,11 @@ jobs:
             echo "::error::Generator produced $generated entries but found $expected formula.yaml files."
             exit 1
           fi
-          echo "Generator produced a valid index with $generated extension entries."
+          generated_solutions=$(jq '.solutions | length' /tmp/index.generated.json)
+          expected_solutions=$(find solutions \
+            -mindepth 2 -maxdepth 2 -name formula.yaml 2>/dev/null | wc -l | tr -d ' ')
+          if [[ "$generated_solutions" != "$expected_solutions" ]]; then
+            echo "::error::Generator produced $generated_solutions solutions but found $expected_solutions solution formulas."
+            exit 1
+          fi
+          echo "Generator produced a valid index with $generated extension entries and $generated_solutions solutions."
