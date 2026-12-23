@@ -3,6 +3,9 @@
 This solution is an experimental product-level recipe for installing a
 DuckLake provider and its DuckDB query plugin as one guided Hub workflow.
 
+The solution also installs the User Management plugin, which grants users access
+to DuckDB from the Instance's Access tab.
+
 The solution does not create an umbrella Helm release. Each referenced
 extension keeps its own chart, version, upgrade, and uninstall lifecycle.
 
