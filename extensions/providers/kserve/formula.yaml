@@ -59,7 +59,7 @@ spec:
   install:
     prerequisites:
       - name: cert-manager
-        description: "The KServe controllers run admission webhooks whose certificates cert-manager issues; its CRDs must be present. The chart bundles cert-manager by default — install with cert-manager.enabled=false when the cluster already provides it."
+        description: "The KServe controllers run admission webhooks whose certificates cert-manager issues; its CRDs must be present. The chart does not install it by default."
         installUrl: https://cert-manager.io/docs/installation/helm/
     helm:
       releaseName: provider-kserve
