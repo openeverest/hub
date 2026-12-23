@@ -841,9 +841,14 @@
         "chart": {
           "channels": {
             "stable": {
-              "head": "0.7.0",
+              "head": "0.8.0",
               "ref": "oci://ghcr.io/openeverest/charts/provider-kserve",
               "releases": [
+                {
+                  "contractVersion": "2.0.0-alpha.2",
+                  "digest": "sha256:0093cc61926f0b1fc12d6fce63aab62e99fe63d3f01059ef13d167a75dae0f02",
+                  "version": "0.8.0"
+                },
                 {
                   "contractVersion": "2.0.0-alpha.2",
                   "digest": "sha256:13ebfa8d9e275efead08439d14e46b336af14844cc2cfa61c2f9822eafb07c18",
@@ -918,7 +923,7 @@
                   "version": "0.1.0"
                 }
               ],
-              "version": "0.7.0"
+              "version": "0.8.0"
             }
           },
           "defaultChannel": "stable"
@@ -3936,7 +3941,7 @@
   "kind": "ExtensionIndex",
   "metadata": {
     "catalogId": "openeverest-official",
-    "generatedAt": "2026-12-23T10:30:21+03:00",
+    "generatedAt": "2026-12-23T10:38:51+03:00",
     "schemaVersion": "v1",
     "totalExtensions": 37,
     "totalSolutions": 1
