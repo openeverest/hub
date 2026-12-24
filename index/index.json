@@ -7,9 +7,19 @@
         "chart": {
           "channels": {
             "stable": {
-              "head": "0.5.0",
+              "head": "0.5.2",
               "ref": "oci://ghcr.io/openeverest/charts/provider-altinity-clickhouse",
               "releases": [
+                {
+                  "contractVersion": "2.0.0-alpha.2",
+                  "digest": "sha256:3e708348998a555da12044fa8c0b711d27eff23cb0b0f068f399d90f3972375c",
+                  "version": "0.5.2"
+                },
+                {
+                  "contractVersion": "2.0.0-alpha.2",
+                  "digest": "sha256:8bb1d9b3f3e129321b1ce8d8cdbf2fa62dfd1e7e92f0ffa4fa5fe5684936b163",
+                  "version": "0.5.1"
+                },
                 {
                   "contractVersion": "2.0.0-alpha.2",
                   "digest": "sha256:d17b2b772c3d0ca53f00dcaa7c350b13448607b5f2719211437df8730b266db6",
@@ -52,7 +62,7 @@
                   "version": "0.1.0"
                 }
               ],
-              "version": "0.5.0"
+              "version": "0.5.2"
             }
           },
           "defaultChannel": "stable"
@@ -1465,15 +1475,20 @@
         "chart": {
           "channels": {
             "stable": {
-              "head": "0.1.0",
+              "head": "0.1.2",
               "ref": "oci://ghcr.io/openeverest/charts/monitoring-pmm",
               "releases": [
+                {
+                  "contractVersion": "2.0.0-alpha.2",
+                  "digest": "sha256:8bae92e3561b21d44b3fac2faedd4e5f6c642dd3f5b2ebe325e698c5264afc1a",
+                  "version": "0.1.2"
+                },
                 {
                   "digest": "sha256:2f7552e65890705d42b56aa1587d65e5d7d1d59e4e2e114dfb192b76afdccc94",
                   "version": "0.1.0"
                 }
               ],
-              "version": "0.1.0"
+              "version": "0.1.2"
             }
           },
           "defaultChannel": "stable"
@@ -3959,7 +3974,7 @@
   "kind": "ExtensionIndex",
   "metadata": {
     "catalogId": "openeverest-official",
-    "generatedAt": "2026-12-24T09:36:10+03:00",
+    "generatedAt": "2026-12-24T10:30:31+03:00",
     "schemaVersion": "v1",
     "totalExtensions": 37,
     "totalSolutions": 1
