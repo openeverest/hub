@@ -2772,9 +2772,19 @@
         "chart": {
           "channels": {
             "stable": {
-              "head": "0.1.6",
+              "head": "0.1.8",
               "ref": "oci://ghcr.io/openeverest/charts/plugin-duckdb",
               "releases": [
+                {
+                  "digest": "sha256:bd672e351f0660f8cd642d466c193fb588ef28c1f1b51d3f27a32b7b56518139",
+                  "kubeVersion": ">=1.32.0-0",
+                  "version": "0.1.8"
+                },
+                {
+                  "digest": "sha256:bdd03ff742f0979f1b9da036a591c24ceea5f595a9fbc0a7d485326f57c4bdf4",
+                  "kubeVersion": ">=1.32.0-0",
+                  "version": "0.1.7"
+                },
                 {
                   "digest": "sha256:07c64f712314838306ce4e26fa0b25410e02bf8b949f835d35f829b27d4ae0e6",
                   "kubeVersion": ">=1.32.0-0",
@@ -2811,7 +2821,7 @@
                   "version": "0.1.0"
                 }
               ],
-              "version": "0.1.6"
+              "version": "0.1.8"
             }
           },
           "defaultChannel": "stable"
@@ -2889,9 +2899,13 @@
         "chart": {
           "channels": {
             "stable": {
-              "head": "0.3.0",
+              "head": "0.3.1",
               "ref": "oci://ghcr.io/openeverest/charts/plugin-hub",
               "releases": [
+                {
+                  "digest": "sha256:de30b30dbf1e4728d9ecfb02813caf8422e48e662ae7c48276d8b893678b229b",
+                  "version": "0.3.1"
+                },
                 {
                   "digest": "sha256:52c43c76da0284889abc153a4adfef26c49be0f7eaa63ffb07e84e6448a532a6",
                   "version": "0.3.0"
@@ -2977,7 +2991,7 @@
                   "version": "0.1.0"
                 }
               ],
-              "version": "0.3.0"
+              "version": "0.3.1"
             }
           },
           "defaultChannel": "stable"
@@ -3431,9 +3445,13 @@
         "chart": {
           "channels": {
             "stable": {
-              "head": "0.3.1",
+              "head": "0.3.2",
               "ref": "oci://ghcr.io/openeverest/charts/plugin-user-management",
               "releases": [
+                {
+                  "digest": "sha256:c42ce40c51950e29c3114a57057d2f7c1bbb2fff5b1172526b34acaf98903014",
+                  "version": "0.3.2"
+                },
                 {
                   "digest": "sha256:ac47e06187886e03a67e446495fb9a4a9856179e2fb237aac167c60680e72292",
                   "version": "0.3.1"
@@ -3499,7 +3517,7 @@
                   "version": "0.1.0"
                 }
               ],
-              "version": "0.3.1"
+              "version": "0.3.2"
             }
           },
           "defaultChannel": "stable"
@@ -3941,7 +3959,7 @@
   "kind": "ExtensionIndex",
   "metadata": {
     "catalogId": "openeverest-official",
-    "generatedAt": "2026-12-24T09:32:08+03:00",
+    "generatedAt": "2026-12-24T09:36:10+03:00",
     "schemaVersion": "v1",
     "totalExtensions": 37,
     "totalSolutions": 1
