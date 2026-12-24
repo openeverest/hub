@@ -54,7 +54,7 @@ spec:
       channels:
         stable:
           ref: oci://ghcr.io/openeverest/charts/provider-kserve
-          version: "0.8.0"
+          version: "0.8.1"
 
   install:
     prerequisites:
