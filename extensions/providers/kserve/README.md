@@ -25,13 +25,9 @@ the UI.
 ```bash
 helm install provider-kserve \
   oci://ghcr.io/openeverest/charts/provider-kserve \
-  --version 0.1.2 \
-  --namespace everest-system \
-  --create-namespace
+  --namespace everest-system
 ```
 
-The chart bundles the KServe controllers and cert-manager, so a single
-`helm install` yields a working stack. When the cluster already runs
-cert-manager, install with `--set cert-manager.enabled=false` to use the
-existing one. See the [provider README](https://github.com/openeverest/provider-kserve#readme)
+The chart bundles the KServe controllers. cert-manager must already run in the
+cluster ([installation](https://cert-manager.io/docs/installation/helm/)). See the [provider README](https://github.com/openeverest/provider-kserve#readme)
 for KServe CRD handling, GPU/CPU compute profiles, and gated-model tokens.
