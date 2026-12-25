@@ -8,7 +8,7 @@ metadata:
   displayName: "MongoDB"
   icon: ./mongodb_icon.png
   description: |
-    Production-ready MongoDB clusters powered by the Percona Operator.
+    MongoDB clusters powered by the Percona Operator.
     Supports replica sets and sharded topologies.
   categories:
     - database

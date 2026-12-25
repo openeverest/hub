@@ -7,7 +7,7 @@ metadata:
   type: provider
   displayName: "PostgreSQL"
   icon: ./postgresql_icon.svg
-  description: Production-ready PostgreSQL clusters powered by the Percona Operator for PostgreSQL.
+  description: PostgreSQL clusters powered by the Percona Operator for PostgreSQL.
   categories:
     - database
     - postgresql
@@ -38,7 +38,7 @@ spec:
     pitr: true
     encryption: true
     topologies: ["cluster"]
-    versions: ["14", "15", "16", "17", "18"]
+    versions: ["14", "15", "16", "17", "18", "19"]
     proxy: ["pgbouncer"]
 
   artifacts:

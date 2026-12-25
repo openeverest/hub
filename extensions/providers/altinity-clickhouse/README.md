@@ -21,7 +21,7 @@ ZooKeeper required.
 ```bash
 helm install provider-altinity-clickhouse \
   oci://ghcr.io/openeverest/charts/provider-altinity-clickhouse \
-  --version 0.1.0 \
+  --version 0.5.3 \
   --namespace everest-system \
   --create-namespace
 ```

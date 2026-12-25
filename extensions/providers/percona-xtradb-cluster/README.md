@@ -17,7 +17,7 @@ wrapped as an OpenEverest **provider**.
 ```bash
 helm install provider-percona-xtradb-cluster \
   oci://ghcr.io/openeverest/charts/provider-percona-xtradb-cluster \
-  --version 0.1.0 \
+  --version 0.6.1 \
   --namespace everest-system \
   --create-namespace
 ```

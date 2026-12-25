@@ -1,6 +1,6 @@
 # Percona Server for MongoDB
 
-Production-ready MongoDB clusters managed by the
+MongoDB clusters managed by the
 [Percona Operator for MongoDB](https://github.com/percona/percona-server-mongodb-operator),
 wrapped as an OpenEverest **provider**.
 
@@ -20,7 +20,7 @@ the standard Percona toolset (backups via PBM, monitoring via PMM).
 ```bash
 helm install provider-percona-server-mongodb \
   oci://ghcr.io/openeverest/charts/provider-percona-server-mongodb \
-  --version 0.7.2 \
+  --version 0.7.1 \
   --namespace everest-system \
   --create-namespace
 ```

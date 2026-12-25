@@ -35,7 +35,7 @@ spec:
   capabilities:
     ha: true
     monitoring: true
-    backups: false
+    backups: true
     pitr: false
     encryption: true
     topologies: ["standalone", "replicated"]

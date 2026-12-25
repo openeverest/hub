@@ -8,8 +8,6 @@ Supports replica-set topologies with bootstrap configuration, managed roles,
 and PostgreSQL tuning. The CloudNativePG operator ships as a bundled Helm
 subchart and is installed automatically with the provider.
 
-> This provider is in development/testing. Do not use in production.
-
 ## Source
 
 - **Provider repo:** https://github.com/openeverest/provider-cloudnative-pg
@@ -23,7 +21,7 @@ subchart and is installed automatically with the provider.
 ```bash
 helm install provider-cloudnative-pg \
   oci://ghcr.io/openeverest/charts/provider-cloudnative-pg \
-  --version 0.4.1 \
+  --version 0.5.0 \
   --namespace everest-system \
   --create-namespace
 ```

@@ -41,7 +41,7 @@ spec:
     pitr: true
     encryption: true
     topologies: ["replicaSet"]
-    versions: ["14", "15", "16", "17", "18"]
+    versions: ["14", "15", "16", "17", "18", "19"]
     proxy: ["pgbouncer"]
     postgresExtensions: ["pgvector", "postgis", "timescaledb"]
 
