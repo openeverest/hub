@@ -7,9 +7,14 @@
         "chart": {
           "channels": {
             "stable": {
-              "head": "0.5.2",
+              "head": "0.5.3",
               "ref": "oci://ghcr.io/openeverest/charts/provider-altinity-clickhouse",
               "releases": [
+                {
+                  "contractVersion": "2.0.0-alpha.2",
+                  "digest": "sha256:0ee1d9e276ac8f6167d8a46402cca23d86d71bce54c202f0964c4ea6b8bc4cdc",
+                  "version": "0.5.3"
+                },
                 {
                   "contractVersion": "2.0.0-alpha.2",
                   "digest": "sha256:3e708348998a555da12044fa8c0b711d27eff23cb0b0f068f399d90f3972375c",
@@ -62,14 +67,14 @@
                   "version": "0.1.0"
                 }
               ],
-              "version": "0.5.2"
+              "version": "0.5.3"
             }
           },
           "defaultChannel": "stable"
         }
       },
       "capabilities": {
-        "backups": false,
+        "backups": true,
         "encryption": true,
         "ha": true,
         "monitoring": true,
@@ -405,7 +410,8 @@
           "15",
           "16",
           "17",
-          "18"
+          "18",
+          "19"
         ]
       },
       "categories": [
@@ -2137,14 +2143,15 @@
           "15",
           "16",
           "17",
-          "18"
+          "18",
+          "19"
         ]
       },
       "categories": [
         "database",
         "postgresql"
       ],
-      "description": "Production-ready PostgreSQL clusters powered by the Percona Operator for PostgreSQL.",
+      "description": "PostgreSQL clusters powered by the Percona Operator for PostgreSQL.",
       "displayName": "PostgreSQL",
       "health": "unknown",
       "homepage": "https://github.com/openeverest/provider-percona-postgresql",
@@ -2264,7 +2271,7 @@
         "database",
         "mongodb"
       ],
-      "description": "Production-ready MongoDB clusters powered by the Percona Operator.\nSupports replica sets and sharded topologies.\n",
+      "description": "MongoDB clusters powered by the Percona Operator.\nSupports replica sets and sharded topologies.\n",
       "displayName": "MongoDB",
       "health": "unknown",
       "homepage": "https://github.com/openeverest/provider-percona-server-mongodb",
@@ -3979,7 +3986,7 @@
   "kind": "ExtensionIndex",
   "metadata": {
     "catalogId": "openeverest-official",
-    "generatedAt": "2026-12-24T07:33:57Z",
+    "generatedAt": "2026-12-25T12:39:50+03:00",
     "schemaVersion": "v1",
     "totalExtensions": 37,
     "totalSolutions": 1
