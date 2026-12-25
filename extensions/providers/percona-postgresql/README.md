@@ -2,10 +2,10 @@
 
 PostgreSQL clusters managed by the
 [Percona Operator for PostgreSQL](https://github.com/percona/percona-postgresql-operator)
-(v3.0.x),
+(v3.1.x),
 wrapped as an OpenEverest **provider**.
 
-Supports cluster topology with pgBouncer proxy and PostgreSQL versions 14 through 18.
+Supports cluster topology with pgBouncer proxy and PostgreSQL versions 14 through 19.
 
 ## Source
 
@@ -20,7 +20,7 @@ Supports cluster topology with pgBouncer proxy and PostgreSQL versions 14 throug
 ```bash
 helm install provider-percona-postgresql \
   oci://ghcr.io/openeverest/charts/provider-percona-postgresql \
-  --version 0.1.0 \
+  --version 0.8.0 \
   --namespace everest-system \
   --create-namespace
 ```

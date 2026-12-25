@@ -4,7 +4,7 @@ Valkey clusters managed by the
 [Valkey Kubernetes Operator](https://github.com/valkey-io/valkey-operator),
 wrapped as an OpenEverest provider.
 
-Supports replication and sharded cluster topologies. Operator is early-stage, far from production.
+Supports replication and sharded cluster topologies.
 
 ## Source
 
@@ -19,7 +19,7 @@ Supports replication and sharded cluster topologies. Operator is early-stage, fa
 ```bash
 helm install provider-valkey \
   oci://ghcr.io/openeverest/charts/provider-valkey \
-  --version 0.1.3 \
+  --version 0.3.0 \
   --namespace everest-system \
   --create-namespace
 ```
