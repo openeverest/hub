@@ -97,13 +97,16 @@ hub/
 └── .github/
     ├── workflows/
     │   ├── validate.yaml         # PR: schema + lint + index build (strict)
+    │   ├── verify-core-module.yaml  # PR + weekly: binaries don't link the core module
     │   └── build-index.yaml      # main: regenerate and commit index.json
     └── scripts/
         ├── validate-extensions.sh
         ├── build-index.sh
+        ├── verify-core-module.sh # go version -m on every chart image's binaries
+        ├── lib/core-module.awk   # classifies go version -m output for it
         ├── lib/releases.jq       # SemVer + channel rules used by build-index.sh
         ├── lib/publisher.jq      # publisher / thirdParty rules used by build-index.sh
-        └── tests/                # offline tests for build-index.sh
+        └── tests/                # offline tests for build-index.sh and verify-core-module.sh
 ```
 
 ## Adding an extension

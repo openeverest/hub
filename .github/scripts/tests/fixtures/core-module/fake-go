@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Stand-in for `go version -m DIR`: prints the build info fake-crane stored in
+# every file under DIR, headed by the file's path, as go version does for
+# each Go binary it finds.
+
+set -euo pipefail
+
+[[ "$1" == version && "$2" == -m ]] || { echo "fake-go: unsupported call $*" >&2; exit 2; }
+find "$3" -type f | sort | while IFS= read -r f; do
+  sed "1s|^[^:]*:|$f:|" "$f"
+done

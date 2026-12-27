@@ -1,0 +1,7 @@
+ok	/usr/local/bin/operator	go1.24.4	-	-	-
+ok	/new-only	go1.25.0	-	v2.0.0	github.com/openeverest/openeverest/backupstorageclasses/v2@v2.0.0, github.com/openeverest/openeverest/client/v2@v2.0.0, github.com/openeverest/openeverest/provider-runtime/v2@v2.0.0, github.com/openeverest/provider-sdk@v0.5.0
+core	/core-only	go1.27.5	v2.0.0-alpha.2	-	github.com/openeverest/monitoring-pmm/api@v0.0.0-20261110082751-22ff528eb0dc, github.com/openeverest/provider-percona-server-mongodb@(devel)
+mixed	/mixed	go1.27.5	v2.0.0-alpha.2	v2.0.0	github.com/openeverest/monitoring-pmm/api@v0.1.0, github.com/openeverest/openeverest/provider-runtime/v2@v2.0.0, github.com/openeverest/provider-sdk@v0.5.0
+core	/replaced	go1.27.5	v2.0.0-alpha.2 => ../openeverest (devel)	-	github.com/openeverest/provider-sdk@v0.4.0
+core	/replacing	go1.27.5	v2.0.0-alpha.1 (replacing github.com/acme/openeverest-fork/v2 v2.0.0)	-	-
+ok	/prefix	go1.27.5	-	v2.0.0	github.com/openeverest/openeverest@v1.17.1, github.com/openeverest/openeverest/v2/tools@v2.0.0

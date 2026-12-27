@@ -68,6 +68,11 @@ This guide walks through adding a new **provider**, **generic plugin** or
      release was built against an unreleased OpenEverest (see
      [Compatibility](#compatibility)).
 
+   The [verify-core-module workflow](../.github/workflows/verify-core-module.yaml)
+   also reads the Go build info of the binaries in your chart's images, and
+   flags those that link the OpenEverest core module (see
+   [Go modules](#go-modules-no-openeverest-core-module)).
+
 7. A hub maintainer reviews for metadata accuracy and naming. There is **no
    code review** — the formula is a pointer, not code. On merge, the
    [build-index workflow](../.github/workflows/build-index.yaml) regenerates
@@ -261,6 +266,36 @@ kubeVersion: ">=1.32.0-0"
   `v1.33.1-gke.100` or `v1.32.3-eks-bc803b4`, which SemVer treats as
   pre-releases. A range without a pre-release part, such as `>=1.32.0`, never
   matches them, so Helm would refuse to install on GKE or EKS.
+
+### Go modules: no OpenEverest core module
+
+OpenEverest 2.0.0 splits its Go module. Extensions build against
+`github.com/openeverest/openeverest/api/v2`, `.../provider-runtime/v2`,
+`.../backupstorageclasses/v2` and `.../client/v2`, and must not link the root
+module `github.com/openeverest/openeverest/v2`. A binary that links both the
+root module and `api/v2` registers the CRD Go types twice and fails at startup
+with "Double registration". Run `provider-sdk migrate` in your extension to
+move it to the new modules, and update the OpenEverest-related modules it
+depends on (such as `github.com/openeverest/provider-sdk`) to releases that
+have migrated too.
+
+The verify-core-module workflow renders each chart channel with its default
+values, exports the `linux/amd64` filesystem of every container and
+initContainer image, and runs `go version -m` on the Go binaries in it. It
+checks the formulas a pull request changes, and every extension once a week.
+A binary that links:
+
+- the root module and `api/v2` fails the check;
+- the root module only is a warning until right after OpenEverest
+  2.0.0-rc.1, once the first-party extensions are re-released on it, and
+  fails the check from then on.
+
+Each finding names the image, the binary, the core version it links and the
+other `github.com/openeverest/...` modules linked alongside it. `go version -m`
+lists the linked modules, not which one imports which, so if your own
+`go.mod` does not require core, one of those modules pulled it in. A chart
+that does not render with its default values, or an image that cannot be
+pulled, is a warning and is not checked.
 
 ## Publisher
 

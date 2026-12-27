@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Stand-in for helm serving the rendered charts in charts/: `helm template
+# RELEASE oci://REGISTRY/.../NAME --version VERSION ...` prints
+# charts/NAME-VERSION.yaml, and fails when there is none, like a chart that
+# needs values. Appends every call to $FAKE_LOG when set.
+
+set -euo pipefail
+
+[[ -n "${FAKE_LOG:-}" ]] && printf 'helm %s\n' "$*" >> "$FAKE_LOG"
+
+[[ "$1" == template ]] || { echo "fake-helm: unsupported command $1" >&2; exit 2; }
+ref=$3 version=""
+shift 3
+while (( $# > 0 )); do
+  [[ "$1" == --version ]] && version=$2
+  shift
+done
+chart="$(dirname "$0")/charts/${ref##*/}-${version}.yaml"
+if [[ ! -f "$chart" ]]; then
+  echo "Error: execution error at (${ref##*/}/templates/deployment.yaml): values.image is required" >&2
+  exit 1
+fi
+cat "$chart"

@@ -1,0 +1,74 @@
+/usr/local/bin/operator: go1.24.4
+	path	github.com/example/operator/cmd/manager
+	mod	github.com/example/operator	v1.2.0	h1:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+	dep	github.com/go-logr/logr	v1.4.2	h1:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+	dep	sigs.k8s.io/controller-runtime	v0.21.0	h1:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+	build	-buildmode=exe
+	build	CGO_ENABLED=0
+	build	GOARCH=amd64
+	build	GOOS=linux
+/new-only: go1.25.0
+	path	github.com/openeverest/provider-example/cmd
+	mod	github.com/openeverest/provider-example	v0.3.0	
+	dep	github.com/openeverest/openeverest/api/v2	v2.0.0	h1:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+	dep	github.com/openeverest/openeverest/backupstorageclasses/v2	v2.0.0	h1:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+	dep	github.com/openeverest/openeverest/client/v2	v2.0.0	h1:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+	dep	github.com/openeverest/openeverest/provider-runtime/v2	v2.0.0	h1:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+	dep	github.com/openeverest/provider-sdk	v0.5.0	h1:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+	dep	sigs.k8s.io/controller-runtime	v0.21.0	h1:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+	build	-buildmode=exe
+	build	CGO_ENABLED=0
+	build	GOARCH=amd64
+	build	GOOS=linux
+/core-only: go1.27.5
+	path	command-line-arguments
+	dep	github.com/openeverest/monitoring-pmm/api	v0.0.0-20261110082751-22ff528eb0dc	h1:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+	dep	github.com/openeverest/openeverest/v2	v2.0.0-alpha.2	h1:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+	dep	github.com/openeverest/provider-percona-server-mongodb	(devel)	
+	dep	sigs.k8s.io/controller-runtime	v0.21.0	h1:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+	build	-buildmode=exe
+	build	CGO_ENABLED=0
+	build	GOARCH=amd64
+	build	GOOS=linux
+/mixed: go1.27.5
+	path	github.com/openeverest/provider-example/cmd
+	mod	github.com/openeverest/provider-example	v0.4.0	
+	dep	github.com/openeverest/monitoring-pmm/api	v0.1.0	h1:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+	dep	github.com/openeverest/openeverest/api/v2	v2.0.0	h1:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+	dep	github.com/openeverest/openeverest/provider-runtime/v2	v2.0.0	h1:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+	dep	github.com/openeverest/openeverest/v2	v2.0.0-alpha.2	h1:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+	dep	github.com/openeverest/provider-sdk	v0.5.0	h1:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+	build	-buildmode=exe
+	build	CGO_ENABLED=0
+	build	GOARCH=amd64
+	build	GOOS=linux
+/replaced: go1.27.5
+	path	github.com/openeverest/plugin-example
+	mod	github.com/openeverest/plugin-example	(devel)	
+	dep	github.com/openeverest/openeverest/v2	v2.0.0-alpha.2
+	=>	../openeverest	(devel)	
+	dep	github.com/openeverest/provider-sdk	v0.4.0
+	=>	../provider-sdk	(devel)	
+	build	-buildmode=exe
+	build	CGO_ENABLED=0
+	build	GOARCH=amd64
+	build	GOOS=linux
+/replacing: go1.27.5
+	path	github.com/acme/integration
+	mod	github.com/acme/integration	v1.0.0	
+	dep	github.com/acme/openeverest-fork/v2	v2.0.0
+	=>	github.com/openeverest/openeverest/v2	v2.0.0-alpha.1	h1:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+	build	-buildmode=exe
+	build	CGO_ENABLED=0
+	build	GOARCH=amd64
+	build	GOOS=linux
+/prefix: go1.27.5
+	path	github.com/openeverest/legacy
+	mod	github.com/openeverest/legacy	v1.0.0	
+	dep	github.com/openeverest/openeverest	v1.17.1	h1:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+	dep	github.com/openeverest/openeverest/v2/tools	v2.0.0	h1:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+	dep	github.com/openeverest/openeverest/api/v2	v2.0.0	h1:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+	build	-buildmode=exe
+	build	CGO_ENABLED=0
+	build	GOARCH=amd64
+	build	GOOS=linux

@@ -1,0 +1,7 @@
+example.com/alpha:1.0	/manager	/core-only
+example.com/alpha:1.0	/usr/local/bin/helper	/replaced
+example.com/operator:1.0	/usr/local/bin/operator	/usr/local/bin/operator
+example.com/new:1.0	/new-only	/new-only
+example.com/new:1.0	/opt/prefix	/prefix
+example.com/mixed:1.0	/mixed	/mixed
+example.com/mixed:1.0	/replacing	/replacing

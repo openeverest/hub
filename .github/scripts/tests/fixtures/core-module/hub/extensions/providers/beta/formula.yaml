@@ -1,0 +1,13 @@
+apiVersion: hub.openeverest.io/v1
+kind: Extension
+metadata:
+  name: beta
+  type: provider
+spec:
+  artifacts:
+    chart:
+      defaultChannel: stable
+      channels:
+        stable:
+          ref: oci://example.com/charts/beta
+          version: "2.0.0"
