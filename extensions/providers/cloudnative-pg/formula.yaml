@@ -51,7 +51,7 @@ spec:
       channels:
         stable:
           ref: oci://ghcr.io/openeverest/charts/provider-cloudnative-pg
-          version: "0.5.0"
+          version: "0.5.2"
 
   install:
     prerequisites:
