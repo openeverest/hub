@@ -2,7 +2,7 @@
 # Generate index/index.json by reading extension formulas, solution recipes, and
 # the OCI repository of every extension chart the catalog points at.
 #
-# Output shape follows spec 005 §4.4. Phase-1 entries set verified=false and
+# Output shape follows spec 007 §4.4. Phase-1 entries set verified=false and
 # health=unknown (no healthcheck workflow yet).
 #
 # Every chart channel gains `head` (the formula's version) and `releases[]`:
