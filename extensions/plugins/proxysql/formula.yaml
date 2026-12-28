@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../../../schemas/formula-v1.json
+apiVersion: hub.openeverest.io/v1
+kind: Extension
+
+metadata:
+  name: proxysql
+  type: plugin
+  displayName: "ProxySQL"
+  icon: ./proxysql-icon.png
+  description: |
+    ProxySQL, the high-performance MySQL and PostgreSQL protocol proxy, on
+    Kubernetes: connection pooling, read/write splitting, query routing and
+    caching, and failover-aware backend management. The open-source ProxySQL
+    operator runs it on Kubernetes today; its integration with OpenEverest is
+    in development. Listed for discovery — contact ProxySQL to follow that
+    work, or for support and licensing.
+  categories:
+    - database
+    - proxy
+    - mysql
+    - postgresql
+  keywords:
+    - proxysql
+    - proxy
+    - mysql
+    - postgresql
+    - connection-pooling
+    - read-write-split
+    - query-routing
+  homepage: https://proxysql.com
+  sourceRepo: https://github.com/ProxySQL/proxysql-on-k8s
+  license: Apache-2.0
+  maturity: alpha
+  access: gated
+  maintainers:
+    - name: "ProxySQL"
+      github: "ProxySQL"
+
+spec:
+  plugin:
+    contributes:
+      backend: true
+
+  # Gated access: listed for discovery only. The OpenEverest integration is
+  # in development, so no chart reference or install command is published
+  # here yet. `contributes.backend` describes the planned plugin; the schema
+  # requires at least one contribution for type `plugin`.
+  gated:
+    provider: "ProxySQL"
+    contactUrl: "https://proxysql.com/contact-us/?utm_source=openeverest-hub"
+    instructions: "OpenEverest integration is in development. Contact ProxySQL to follow it, or for support and licensing."
