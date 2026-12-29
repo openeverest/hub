@@ -50,4 +50,3 @@ spec:
   install:
     helm:
       releaseName: provider-altinity-clickhouse
-      namespace: everest-system

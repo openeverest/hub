@@ -22,4 +22,3 @@ spec:
   install:
     helm:
       releaseName: bravo
-      namespace: everest-system

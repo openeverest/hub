@@ -51,4 +51,3 @@ spec:
   install:
     helm:
       releaseName: plugin-hub
-      namespace: everest-system

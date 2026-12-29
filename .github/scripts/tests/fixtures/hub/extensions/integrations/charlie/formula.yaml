@@ -27,4 +27,3 @@ spec:
   install:
     helm:
       releaseName: charlie
-      namespace: everest-system

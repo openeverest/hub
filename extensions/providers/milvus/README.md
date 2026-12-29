@@ -42,10 +42,14 @@ The provider bundles the Milvus Operator and installs it automatically.
 > Phase 2. Until then, use Helm directly:
 
 ```bash
+# The namespace OpenEverest runs in: openeverest-system on fresh installs,
+# everest-system on installs migrated from v1.
+OPENEVEREST_NAMESPACE=openeverest-system
+
 helm install provider-milvus \
   oci://ghcr.io/openeverest/charts/provider-milvus \
   --version 0.1.0 \
-  --namespace everest-system \
+  --namespace "$OPENEVEREST_NAMESPACE" \
   --create-namespace
 ```
 

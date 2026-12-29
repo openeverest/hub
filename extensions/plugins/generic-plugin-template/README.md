@@ -34,10 +34,14 @@ though it contributes UI.
 ## Install (manual)
 
 ```bash
+# The namespace OpenEverest runs in: openeverest-system on fresh installs,
+# everest-system on installs migrated from v1.
+OPENEVEREST_NAMESPACE=openeverest-system
+
 helm install my-plugin \
   oci://ghcr.io/openeverest/charts/my-plugin \
   --version 0.1.0 \
-  --namespace everest-system
+  --namespace "$OPENEVEREST_NAMESPACE"
 ```
 
 Open the OpenEverest UI — "My Plugin" will appear in the sidebar.

@@ -59,7 +59,6 @@ spec:
         installUrl: https://github.com/openeverest/provider-ducklake
     helm:
       releaseName: plugin-duckdb
-      namespace: everest-system
       defaultValues:
         openeverest:
           enabled: true

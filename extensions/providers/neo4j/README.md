@@ -47,10 +47,14 @@ Instance anywhere else gets no pods and no error. List the namespaces where
 your Instances run:
 
 ```bash
+# The namespace OpenEverest runs in: openeverest-system on fresh installs,
+# everest-system on installs migrated from v1.
+OPENEVEREST_NAMESPACE=openeverest-system
+
 helm install provider-neo4j \
   oci://ghcr.io/openeverest/charts/provider-neo4j \
   --version 0.1.0 \
-  --namespace everest-system \
+  --namespace "$OPENEVEREST_NAMESPACE" \
   --set 'operator.watchNamespaces={default,team-a}'
 ```
 

@@ -49,4 +49,3 @@ spec:
   install:
     helm:
       releaseName: my-plugin
-      namespace: everest-system

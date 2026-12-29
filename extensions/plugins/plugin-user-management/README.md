@@ -35,10 +35,14 @@ Users only see and manage users of instances they are allowed to access.
 ## Install (manual)
 
 ```bash
+# The namespace OpenEverest runs in: openeverest-system on fresh installs,
+# everest-system on installs migrated from v1.
+OPENEVEREST_NAMESPACE=openeverest-system
+
 helm upgrade plugin-user-management \
   oci://ghcr.io/openeverest/charts/plugin-user-management \
   --version 0.2.1 \
-  --namespace everest-system \
+  --namespace "$OPENEVEREST_NAMESPACE" \
   --install
 ```
 

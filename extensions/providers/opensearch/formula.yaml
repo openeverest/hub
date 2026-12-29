@@ -50,4 +50,3 @@ spec:
   install:
     helm:
       releaseName: provider-opensearch
-      namespace: everest-system

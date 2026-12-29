@@ -52,4 +52,3 @@ spec:
   install:
     helm:
       releaseName: provider-percona-postgresql
-      namespace: everest-system

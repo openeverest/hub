@@ -51,7 +51,6 @@ spec:
   install:
     helm:
       releaseName: monitoring-otel
-      namespace: everest-system
     prerequisites:
       - name: cert-manager
         description: "Required by the OpenTelemetry Operator webhook and for mTLS between each collector and its Target Allocator."

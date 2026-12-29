@@ -21,10 +21,14 @@ OpenEverest 2.0.0-alpha.1.
 > Phase 2. Until then, use Helm directly:
 
 ```bash
+# The namespace OpenEverest runs in: openeverest-system on fresh installs,
+# everest-system on installs migrated from v1.
+OPENEVEREST_NAMESPACE=openeverest-system
+
 helm install provider-kividb \
   oci://ghcr.io/kividbio/openeverest-provider-kividb-chart \
   --version 0.1.0 \
-  --namespace everest-system
+  --namespace "$OPENEVEREST_NAMESPACE"
 ```
 
 kividb-operator ships as a bundled Helm subchart and is installed with the

@@ -35,10 +35,14 @@ lakehouses to explore. The chart can also run without OpenEverest, but the
 complete analytics stack requires both extensions.
 
 ```bash
+# The namespace OpenEverest runs in: openeverest-system on fresh installs,
+# everest-system on installs migrated from v1.
+OPENEVEREST_NAMESPACE=openeverest-system
+
 helm install plugin-duckdb \
   oci://ghcr.io/openeverest/charts/plugin-duckdb \
   --version 0.1.4 \
-  --namespace everest-system \
+  --namespace "$OPENEVEREST_NAMESPACE" \
   --set openeverest.enabled=true
 ```
 

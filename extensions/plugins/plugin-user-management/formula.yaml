@@ -54,4 +54,3 @@ spec:
   install:
     helm:
       releaseName: plugin-user-management
-      namespace: everest-system

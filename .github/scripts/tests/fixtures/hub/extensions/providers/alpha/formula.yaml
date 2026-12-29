@@ -23,4 +23,3 @@ spec:
   install:
     helm:
       releaseName: alpha
-      namespace: everest-system

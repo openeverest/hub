@@ -30,10 +30,14 @@ RBAC policy of an auditor role.
 ## Install (manual)
 
 ```bash
+# The namespace OpenEverest runs in: openeverest-system on fresh installs,
+# everest-system on installs migrated from v1.
+OPENEVEREST_NAMESPACE=openeverest-system
+
 helm upgrade audit \
   oci://ghcr.io/solanicaio/charts/audit \
   --version 0.2.0 \
-  --namespace everest-system \
+  --namespace "$OPENEVEREST_NAMESPACE" \
   --set image.repository=ghcr.io/solanicaio/plugin-audit \
   --set auth.credentialsSecretName=<secret-name> \
   --install

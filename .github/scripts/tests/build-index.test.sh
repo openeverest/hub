@@ -137,6 +137,10 @@ expect "solution references are preserved" \
   "$(jq -cS '.solutions[0] as $s | {capability: $s.requirements[0].capability, requirement: ($s.requirements[0].satisfiers[0].extensionRef.type + ":" + $s.requirements[0].satisfiers[0].extensionRef.name), component: ($s.components[0].extensionRef.type + ":" + $s.components[0].extensionRef.name)}' "$WORK/first.json")"
 expect "no hand-written compatibility is emitted" "0" \
   "$(jq '[.extensions[] | select(has("compatibility"))] | length' "$WORK/first.json")"
+expect "an install without a namespace stays without one" '{"releaseName":"alpha"}' \
+  "$(jq -c '.extensions[] | select(.name == "alpha") | .install.helm' "$WORK/first.json")"
+expect "an install namespace is kept" '"golf-system"' \
+  "$(jq -c '.extensions[] | select(.name == "golf") | .install.helm.namespace' "$WORK/first.json")"
 expect "channel keeps ref and version, gains head" \
   '{"head":"0.3.0","ref":"oci://registry.test/charts/alpha","version":"0.3.0"}' \
   "$(jq -c '.extensions[] | select(.name == "alpha") | .artifacts.chart.channels.stable | del(.releases)' "$WORK/first.json")"

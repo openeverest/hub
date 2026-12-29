@@ -56,4 +56,3 @@ spec:
   install:
     helm:
       releaseName: provider-mariadb
-      namespace: everest-system

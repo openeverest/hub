@@ -51,7 +51,6 @@ spec:
   install:
     helm:
       releaseName: monitoring-releem
-      namespace: everest-system
     prerequisites:
       - name: Releem account
         description: "A Releem account and its API key, stored in the credentials Secret of the MonitoringDestination. Query analytics needs a paid plan."

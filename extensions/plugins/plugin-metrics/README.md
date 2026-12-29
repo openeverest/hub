@@ -34,10 +34,14 @@ to read.
 ## Install (manual)
 
 ```bash
+# The namespace OpenEverest runs in: openeverest-system on fresh installs,
+# everest-system on installs migrated from v1.
+OPENEVEREST_NAMESPACE=openeverest-system
+
 helm upgrade plugin-metrics \
   oci://ghcr.io/openeverest/charts/plugin-metrics \
   --version 0.2.0 \
-  --namespace everest-system \
+  --namespace "$OPENEVEREST_NAMESPACE" \
   --set prometheus.url=http://kube-prometheus-stack-prometheus.monitoring.svc:9090 \
   --install
 ```

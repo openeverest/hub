@@ -137,9 +137,10 @@ spec:
   install:
     helm:
       releaseName: your-release-name
-      # The live ecosystem uses `everest-system` for both providers and
-      # plugins. See docs/PUBLISHING.md for the naming convention.
-      namespace: everest-system
+      # Leave `namespace` out: the extension then installs into the
+      # namespace OpenEverest runs in. Set it only if the extension must
+      # live elsewhere. See docs/PUBLISHING.md#namespace-convention.
+      # namespace: my-namespace
       # defaultValues: {}
       # valuesSchema: oci://ghcr.io/your-org/...values-schema@sha256:...
     # Companion charts or external systems to install first. Integrations

@@ -19,9 +19,13 @@ and on-demand and scheduled snapshot backups/restore to S3-compatible storage.
 > Phase 2. Until then, use Helm directly:
 
 ```bash
+# The namespace OpenEverest runs in: openeverest-system on fresh installs,
+# everest-system on installs migrated from v1.
+OPENEVEREST_NAMESPACE=openeverest-system
+
 helm install provider-opensearch \
   oci://ghcr.io/openeverest/charts/provider-opensearch \
   --version 0.1.0 \
-  --namespace everest-system \
+  --namespace "$OPENEVEREST_NAMESPACE" \
   --create-namespace
 ```

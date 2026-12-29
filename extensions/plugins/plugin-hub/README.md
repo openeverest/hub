@@ -20,10 +20,14 @@ available and which are currently installed on your cluster.
 ## Install (manual)
 
 ```bash
+# The namespace OpenEverest runs in: openeverest-system on fresh installs,
+# everest-system on installs migrated from v1.
+OPENEVEREST_NAMESPACE=openeverest-system
+
 helm install plugin-hub \
   oci://ghcr.io/openeverest/charts/plugin-hub \
   --version 0.1.2 \
-  --namespace everest-system
+  --namespace "$OPENEVEREST_NAMESPACE"
 ```
 
 Open the OpenEverest UI — **Plugin Hub** appears in the sidebar.

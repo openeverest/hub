@@ -508,7 +508,7 @@
         "helm": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["releaseName", "namespace"],
+          "required": ["releaseName"],
           "properties": {
             "releaseName": {
               "type": "string",
@@ -517,7 +517,8 @@
               "maxLength": 53
             },
             "namespace": {
-              "$ref": "#/$defs/dns1123Label"
+              "$ref": "#/$defs/dns1123Label",
+              "description": "Namespace to install into. Leave it out to install into the namespace OpenEverest runs in, which the installer resolves. Set it only for an extension that must live elsewhere."
             },
             "valuesSchema": {
               "type": "string",

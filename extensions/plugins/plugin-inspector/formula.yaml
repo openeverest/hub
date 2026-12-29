@@ -49,4 +49,3 @@ spec:
   install:
     helm:
       releaseName: plugin-inspector
-      namespace: everest-system

@@ -60,4 +60,3 @@ spec:
         installUrl: https://cert-manager.io/docs/installation/helm/
     helm:
       releaseName: provider-cloudnative-pg
-      namespace: everest-system

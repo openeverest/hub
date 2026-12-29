@@ -19,10 +19,14 @@ ZooKeeper required.
 > Phase 2. Until then, use Helm directly:
 
 ```bash
+# The namespace OpenEverest runs in: openeverest-system on fresh installs,
+# everest-system on installs migrated from v1.
+OPENEVEREST_NAMESPACE=openeverest-system
+
 helm install provider-altinity-clickhouse \
   oci://ghcr.io/openeverest/charts/provider-altinity-clickhouse \
   --version 0.5.3 \
-  --namespace everest-system \
+  --namespace "$OPENEVEREST_NAMESPACE" \
   --create-namespace
 ```
 

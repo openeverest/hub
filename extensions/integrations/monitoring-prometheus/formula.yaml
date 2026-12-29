@@ -49,7 +49,6 @@ spec:
   install:
     helm:
       releaseName: monitoring-prometheus
-      namespace: everest-system
     prerequisites:
       - name: Prometheus Operator
         description: "Renders the generated PodMonitors; a Prometheus must select them."

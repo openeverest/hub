@@ -18,9 +18,13 @@ the standard Percona toolset (backups via PBM, monitoring via PMM).
 > Phase 2. Until then, use Helm directly:
 
 ```bash
+# The namespace OpenEverest runs in: openeverest-system on fresh installs,
+# everest-system on installs migrated from v1.
+OPENEVEREST_NAMESPACE=openeverest-system
+
 helm install provider-percona-server-mongodb \
   oci://ghcr.io/openeverest/charts/provider-percona-server-mongodb \
   --version 0.7.1 \
-  --namespace everest-system \
+  --namespace "$OPENEVEREST_NAMESPACE" \
   --create-namespace
 ```

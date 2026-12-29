@@ -19,9 +19,13 @@ Works with any provider. Users only see pods of instances they are allowed to re
 ## Install (manual)
 
 ```bash
+# The namespace OpenEverest runs in: openeverest-system on fresh installs,
+# everest-system on installs migrated from v1.
+OPENEVEREST_NAMESPACE=openeverest-system
+
 helm upgrade plugin-inspector \
   oci://ghcr.io/openeverest/charts/plugin-inspector \
   --version 0.1.0 \
-  --namespace everest-system \
+  --namespace "$OPENEVEREST_NAMESPACE" \
   --install
 ```

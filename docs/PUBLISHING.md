@@ -105,21 +105,43 @@ See [`schemas/formula-v1.json`](../schemas/formula-v1.json) for the full schema.
 | `spec.artifacts.frontend` | optional | **Only set this if your plugin publishes a SEPARATE OCI frontend bundle.** Plugins that serve `main.js` from their own backend (the common case — see [`generic-plugin-template`](../extensions/plugins/generic-plugin-template/)) do **not** need this block. |
 | `spec.artifacts.*.channels.*.digest` | optional in Phase 1, required from Phase 2 | SHA-256 OCI manifest digest. |
 | `spec.install.helm.releaseName` | yes | Helm release name. Independent from `metadata.name` (chart authors often have their own conventions). |
-| `spec.install.helm.namespace` | yes | See [namespace convention](#namespace-convention) below. |
+| `spec.install.helm.namespace` | optional | Leave it out. See [namespace convention](#namespace-convention) below. |
 | `spec.install.prerequisites` | optional | List of companion charts that must be installed before this extension. Integrations usually declare the external system they connect to here. See [install prerequisites](#install-prerequisites). |
 | `spec.verification` | optional | Reserved for cosign / SBOM / SLSA metadata (Phase 5). |
 
 ## Namespace convention
 
-Providers, plugins and integrations should install into **`everest-system`** — this is
-the namespace the live OpenEverest v2 ecosystem uses (the
-[`generic-plugin-template`](https://github.com/openeverest/generic-plugin-template)
-and the core OpenEverest docs both use it).
+Leave `spec.install.helm.namespace` out. The extension then installs into the
+namespace OpenEverest runs in, which the installer (Plugin Hub) resolves:
+`openeverest-system` on fresh installs, `everest-system` on installs migrated
+from v1. Don't hard-code either name in a formula, a chart or a README.
 
-> Spec 005 §4.3 mentions `openeverest-system` as the pinned namespace for
-> providers. The live ecosystem standardised on `everest-system` instead.
-> Both seed formulas in this repo use `everest-system`; the schema is
-> intentionally unopinionated and accepts any valid DNS-1123 label.
+An extension finds OpenEverest at run time through the `OPENEVEREST_URL` and
+`OPENEVEREST_NAMESPACE` environment variables, which its chart sets from the
+`openeverest.url` and `openeverest.namespace` Helm values. When they are unset
+it uses its own namespace and the default Service there. See the
+[OpenEverest contract](https://github.com/openeverest/openeverest/blob/main/api/contract/README.md).
+
+Set `namespace` only for an extension that must live somewhere else. The
+schema accepts any DNS-1123 label. Prerequisites
+(`spec.install.prerequisites[].helm.namespace`) keep their own namespace,
+because they are separate systems.
+
+In a README, set the namespace once in a shell variable rather than writing a
+fixed name into every command:
+
+```bash
+# The namespace OpenEverest runs in: openeverest-system on fresh installs,
+# everest-system on installs migrated from v1.
+OPENEVEREST_NAMESPACE=openeverest-system
+
+helm install my-plugin oci://ghcr.io/your-org/charts/my-plugin \
+  --version 0.1.0 \
+  --namespace "$OPENEVEREST_NAMESPACE"
+```
+
+> Plugin Hub 0.3 and earlier install an entry without a namespace into
+> `everest-system`, the namespace every formula used to name.
 
 ## Install prerequisites
 

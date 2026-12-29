@@ -56,5 +56,4 @@ spec:
   install:
     helm:
       releaseName: provider-percona-server-mysql
-      namespace: everest-system
 

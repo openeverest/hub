@@ -16,10 +16,14 @@ cluster detail pages.
 ## Install (manual)
 
 ```bash
+# The namespace OpenEverest runs in: openeverest-system on fresh installs,
+# everest-system on installs migrated from v1.
+OPENEVEREST_NAMESPACE=openeverest-system
+
 helm upgrade mongo-explorer \
   oci://ghcr.io/openeverest/charts/plugin-mongodb-explorer \
   --version 0.1.14 \
-  --namespace everest-system \
+  --namespace "$OPENEVEREST_NAMESPACE" \
   --install
 ```
 

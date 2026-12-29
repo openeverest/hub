@@ -49,7 +49,6 @@ spec:
   install:
     helm:
       releaseName: monitoring-pmm
-      namespace: everest-system
     prerequisites:
       - name: PMM 3 server
         description: "The PMM server the database instances send their metrics and Query Analytics to. It must be reachable from the cluster."

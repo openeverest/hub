@@ -19,9 +19,13 @@ PostgreSQL is supported today (via `pgbench`, for `provider-cloudnative-pg` and
 ## Install (manual)
 
 ```bash
+# The namespace OpenEverest runs in: openeverest-system on fresh installs,
+# everest-system on installs migrated from v1.
+OPENEVEREST_NAMESPACE=openeverest-system
+
 helm upgrade plugin-bench \
   oci://ghcr.io/openeverest/charts/plugin-bench \
   --version 0.1.0 \
-  --namespace everest-system \
+  --namespace "$OPENEVEREST_NAMESPACE" \
   --install
 ```

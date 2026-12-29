@@ -40,10 +40,14 @@ sync completes, and clone/replication worker tuning.
 ## Install (manual)
 
 ```bash
+# The namespace OpenEverest runs in: openeverest-system on fresh installs,
+# everest-system on installs migrated from v1.
+OPENEVEREST_NAMESPACE=openeverest-system
+
 helm upgrade plugin-migrations \
   oci://ghcr.io/openeverest/charts/plugin-migrations \
   --version 0.1.0 \
-  --namespace everest-system \
+  --namespace "$OPENEVEREST_NAMESPACE" \
   --install
 ```
 

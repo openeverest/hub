@@ -55,4 +55,3 @@ spec:
   install:
     helm:
       releaseName: provider-percona-xtradb-cluster
-      namespace: everest-system

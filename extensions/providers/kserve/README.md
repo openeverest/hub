@@ -23,9 +23,13 @@ the UI.
 > Phase 2. Until then, use Helm directly:
 
 ```bash
+# The namespace OpenEverest runs in: openeverest-system on fresh installs,
+# everest-system on installs migrated from v1.
+OPENEVEREST_NAMESPACE=openeverest-system
+
 helm install provider-kserve \
   oci://ghcr.io/openeverest/charts/provider-kserve \
-  --namespace everest-system
+  --namespace "$OPENEVEREST_NAMESPACE"
 ```
 
 The chart bundles the KServe controllers. cert-manager must already run in the

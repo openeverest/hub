@@ -16,10 +16,14 @@ rollback and promotion for supported providers.
 The chart is published publicly to GHCR:
 
 ```bash
+# The namespace OpenEverest runs in: openeverest-system on fresh installs,
+# everest-system on installs migrated from v1.
+OPENEVEREST_NAMESPACE=openeverest-system
+
 helm install plugin-branching \
   oci://ghcr.io/solanicaio/charts/plugin-branching \
   --version 0.2.1 \
-  --namespace everest-system
+  --namespace "$OPENEVEREST_NAMESPACE"
 ```
 
 On upgrades, apply the chart's CRDs before upgrading because Helm does not

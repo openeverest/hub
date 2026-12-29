@@ -22,4 +22,3 @@ spec:
   install:
     helm:
       releaseName: echo
-      namespace: everest-system

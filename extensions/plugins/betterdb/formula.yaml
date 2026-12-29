@@ -47,7 +47,6 @@ spec:
   install:
     helm:
       releaseName: betterdb-openeverest
-      namespace: everest-system
     prerequisites:
       - name: BetterDB
         description: "A BetterDB Cloud workspace, or a self-hosted BetterDB Monitor (Docker or the betterdb-monitor chart) reachable from the cluster over wss."

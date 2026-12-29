@@ -35,8 +35,12 @@ SQL, import data and explore tables.
 ## Install (manual)
 
 ```bash
+# The namespace OpenEverest runs in: openeverest-system on fresh installs,
+# everest-system on installs migrated from v1.
+OPENEVEREST_NAMESPACE=openeverest-system
+
 helm install provider-ducklake \
   oci://ghcr.io/openeverest/charts/provider-ducklake \
   --version 0.1.2 \
-  --namespace everest-system
+  --namespace "$OPENEVEREST_NAMESPACE"
 ```

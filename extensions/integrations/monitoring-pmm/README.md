@@ -31,10 +31,14 @@ Send the metrics and Query Analytics of OpenEverest database instances to a
 ## Install (manual)
 
 ```bash
+# The namespace OpenEverest runs in: openeverest-system on fresh installs,
+# everest-system on installs migrated from v1.
+OPENEVEREST_NAMESPACE=openeverest-system
+
 helm install monitoring-pmm \
   oci://ghcr.io/openeverest/charts/monitoring-pmm \
   --version 0.1.0 \
-  --namespace everest-system
+  --namespace "$OPENEVEREST_NAMESPACE"
 ```
 
 See the [repo README](https://github.com/openeverest/monitoring-pmm#readme)

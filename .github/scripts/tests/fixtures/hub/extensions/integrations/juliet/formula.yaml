@@ -24,4 +24,3 @@ spec:
   install:
     helm:
       releaseName: juliet
-      namespace: everest-system

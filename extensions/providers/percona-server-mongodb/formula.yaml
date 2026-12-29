@@ -53,4 +53,3 @@ spec:
   install:
     helm:
       releaseName: provider-percona-server-mongodb
-      namespace: everest-system

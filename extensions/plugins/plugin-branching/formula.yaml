@@ -64,4 +64,3 @@ spec:
   install:
     helm:
       releaseName: plugin-branching
-      namespace: everest-system

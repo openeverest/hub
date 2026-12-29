@@ -53,6 +53,5 @@ spec:
   install:
     helm:
       releaseName: audit
-      namespace: everest-system
       defaultValues:
         image.repository: ghcr.io/solanicaio/plugin-audit

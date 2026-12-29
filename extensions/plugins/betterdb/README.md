@@ -21,11 +21,15 @@ provider-valkey publishes the `default` admin user in the connection Secret, and
 
 ## Install
 
-The hub installs the chart into `everest-system`. Set the BetterDB URL and agent token as Helm values (the Settings → BetterDB panel in OpenEverest shows them but cannot change them):
+The hub installs the chart into the namespace OpenEverest runs in. Set the BetterDB URL and agent token as Helm values (the Settings → BetterDB panel in OpenEverest shows them but cannot change them):
 
 ```bash
+# The namespace OpenEverest runs in: openeverest-system on fresh installs,
+# everest-system on installs migrated from v1.
+OPENEVEREST_NAMESPACE=openeverest-system
+
 helm install betterdb-openeverest oci://ghcr.io/betterdb-inc/charts/betterdb-openeverest \
-  --namespace everest-system \
+  --namespace "$OPENEVEREST_NAMESPACE" \
   --set betterdb.url=wss://<workspace>.app.betterdb.com/agent/ws \
   --set betterdb.token=<agent token>
 ```
@@ -34,7 +38,7 @@ Or afterwards, on the installed release:
 
 ```bash
 helm upgrade betterdb-openeverest oci://ghcr.io/betterdb-inc/charts/betterdb-openeverest \
-  --namespace everest-system --reuse-values \
+  --namespace "$OPENEVEREST_NAMESPACE" --reuse-values \
   --set betterdb.url=wss://<workspace>.app.betterdb.com/agent/ws \
   --set betterdb.token=<agent token>
 ```
@@ -45,7 +49,7 @@ The **Open in BetterDB** button links to the BetterDB host taken from `betterdb.
 
 ```bash
 helm upgrade betterdb-openeverest oci://ghcr.io/betterdb-inc/charts/betterdb-openeverest \
-  --namespace everest-system --reuse-values \
+  --namespace "$OPENEVEREST_NAMESPACE" --reuse-values \
   --set betterdb.dashboardUrl=https://monitor.example.com
 ```
 

@@ -54,4 +54,3 @@ spec:
   install:
     helm:
       releaseName: plugin-migrations
-      namespace: everest-system

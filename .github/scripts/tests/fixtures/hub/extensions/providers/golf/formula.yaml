@@ -23,4 +23,4 @@ spec:
   install:
     helm:
       releaseName: golf
-      namespace: everest-system
+      namespace: golf-system

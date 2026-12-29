@@ -52,4 +52,3 @@ spec:
   install:
     helm:
       releaseName: provider-kividb
-      namespace: everest-system
