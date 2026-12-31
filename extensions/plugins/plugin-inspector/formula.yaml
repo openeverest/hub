@@ -44,7 +44,7 @@ spec:
       channels:
         stable:
           ref: oci://ghcr.io/openeverest/charts/plugin-inspector
-          version: "0.1.2"
+          version: "0.2.0"
 
   install:
     helm:
