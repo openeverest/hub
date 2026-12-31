@@ -48,7 +48,7 @@ spec:
       channels:
         stable:
           ref: oci://ghcr.io/kividbio/openeverest-provider-kividb-chart
-          version: "0.1.2"
+          version: "0.1.3"
   install:
     helm:
       releaseName: provider-kividb
