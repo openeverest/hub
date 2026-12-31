@@ -22,7 +22,7 @@ onboard an application. It adds a **Users** tab to instance detail pages.
 | Provider | Engine |
 | --- | --- |
 | `percona-server-mongodb` | Percona Server for MongoDB |
-| `provider-cloudnative-pg` | CloudNativePG 1.30+ |
+| `cloudnative-pg` | CloudNativePG 1.30+ |
 | `provider-kserve` | API keys for models on the Envoy AI Gateway |
 
 Users only see and manage users of instances they are allowed to access.
@@ -41,7 +41,7 @@ OPENEVEREST_NAMESPACE=openeverest-system
 
 helm upgrade plugin-user-management \
   oci://ghcr.io/openeverest/charts/plugin-user-management \
-  --version 0.2.1 \
+  --version 0.5.0 \
   --namespace "$OPENEVEREST_NAMESPACE" \
   --install
 ```
