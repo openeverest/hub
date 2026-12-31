@@ -37,7 +37,7 @@ OPENEVEREST_NAMESPACE=openeverest-system
 
 helm install monitoring-pmm \
   oci://ghcr.io/openeverest/charts/monitoring-pmm \
-  --version 0.1.0 \
+  --version 0.3.0 \
   --namespace "$OPENEVEREST_NAMESPACE"
 ```
 
