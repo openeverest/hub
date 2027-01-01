@@ -21,7 +21,7 @@ concept does not apply to the workload at all (for example, `backups` and
 | `ha`         | At least one topology runs multiple replicas with automatic failover and no single point of failure. |
 | `monitoring` | The provider exposes engine metrics to a monitoring backend (PMM, Prometheus, VictoriaMetrics, …), either through the OpenEverest monitoring contract or by rendering a `PodMonitor`/`VMPodScrape` itself. |
 | `backups`    | Backups **and** restores are implemented (a `BackupClass` with working `SyncBackup`/`SyncRestore`). Scheduled backups are expected as part of this. |
-| `pitr`       | Point-in-time restore is implemented: the `BackupClass` sets `supportsPITR: true` and restores honour a `PointInTime` data source. Implies `backups: true`. |
+| `pitr`       | Point-in-time restore is implemented: the `BackupClass` sets `providerManaged.pitr: Supported` and restores honour a `PointInTime` data source. Implies `backups: true`. |
 | `encryption` | Traffic to the engine can be encrypted with TLS, either on by default or configurable through OpenEverest. |
 
 Declare a capability `true` only when it is implemented in the provider
@@ -30,6 +30,9 @@ described in a proposal.
 
 A provider that declares all five core capabilities `true` qualifies for
 `metadata.maturity: beta`.
+
+`stable` is the maintainers' call and does not require all five: a stable
+provider that lacks a capability still declares it `false`.
 
 ## Common optional keys
 

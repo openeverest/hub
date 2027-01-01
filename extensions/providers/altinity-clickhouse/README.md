@@ -4,9 +4,9 @@ ClickHouse clusters managed by the
 [Altinity Kubernetes Operator for ClickHouse](https://github.com/Altinity/clickhouse-operator),
 wrapped as an OpenEverest **provider**.
 
-Supports standalone and replicated topologies. The replicated topology
-provisions a 3-node ClickHouse Keeper Raft quorum automatically — no
-ZooKeeper required.
+Supports standalone and replicated topologies, with on-demand and scheduled
+backups to S3. The replicated topology can be sharded and provisions a 3-node
+ClickHouse Keeper Raft quorum automatically — no ZooKeeper required.
 
 ## Source
 
@@ -25,7 +25,7 @@ OPENEVEREST_NAMESPACE=openeverest-system
 
 helm install provider-altinity-clickhouse \
   oci://ghcr.io/openeverest/charts/provider-altinity-clickhouse \
-  --version 0.5.3 \
+  --version 1.0.0 \
   --namespace "$OPENEVEREST_NAMESPACE" \
   --create-namespace
 ```

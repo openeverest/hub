@@ -21,7 +21,7 @@ OPENEVEREST_NAMESPACE=openeverest-system
 
 helm install provider-percona-xtradb-cluster \
   oci://ghcr.io/openeverest/charts/provider-percona-xtradb-cluster \
-  --version 0.6.1 \
+  --version 1.0.0 \
   --namespace "$OPENEVEREST_NAMESPACE" \
   --create-namespace
 ```

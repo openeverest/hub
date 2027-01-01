@@ -26,7 +26,7 @@ OPENEVEREST_NAMESPACE=openeverest-system
 
 helm install plugin-hub \
   oci://ghcr.io/openeverest/charts/plugin-hub \
-  --version 0.1.2 \
+  --version 0.5.1 \
   --namespace "$OPENEVEREST_NAMESPACE"
 ```
 
