@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# Stand-in for crane serving the images in images.tsv: `crane export
+# --platform PLATFORM IMAGE -` writes a tarball of the image's filesystem to
+# stdout. Each images.tsv line "IMAGE<TAB>PATH<TAB>BINARY" puts at PATH the
+# build info of BINARY in go-version-m.txt, which fake-go prints back. An
+# image not listed is missing. Appends every call to $FAKE_LOG when set.
+
+set -euo pipefail
+
+[[ -n "${FAKE_LOG:-}" ]] && printf 'crane %s\n' "$*" >> "$FAKE_LOG"
+
+dir="$(cd "$(dirname "$0")" && pwd)"
+[[ "$1" == export && "$2" == --platform && "$5" == - ]] \
+  || { echo "fake-crane: unsupported call $*" >&2; exit 2; }
+image=$4
+
+rootfs=$(mktemp -d "${TMPDIR:-/tmp}/fake-crane.XXXXXX")
+trap 'rm -rf "$rootfs"' EXIT
+found=false
+while IFS=$'\t' read -r img path binary; do
+  [[ "$img" == "$image" ]] || continue
+  found=true
+  mkdir -p "$rootfs$(dirname "$path")"
+  awk -v b="$binary" '/^[^\t]/ { p = (index($0, b ": ") == 1) } p' \
+    "$dir/go-version-m.txt" > "$rootfs$path"
+  chmod +x "$rootfs$path"
+done < "$dir/images.tsv"
+
+if [[ "$found" != true ]]; then
+  echo "Error: GET https://${image%%/*}/v2/${image#*/}/manifests: MANIFEST_UNKNOWN" >&2
+  exit 1
+fi
+tar -c -f - -C "$rootfs" .

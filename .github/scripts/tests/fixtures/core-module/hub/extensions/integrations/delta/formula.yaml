@@ -1,0 +1,6 @@
+apiVersion: hub.openeverest.io/v1
+kind: Extension
+metadata:
+  name: delta
+  type: integration
+spec: {}

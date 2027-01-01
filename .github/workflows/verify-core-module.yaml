@@ -1,0 +1,102 @@
+name: verify-core-module
+
+# Extensions must stop linking the OpenEverest core module
+# github.com/openeverest/openeverest/v2 and build against its split modules
+# (api/v2, provider-runtime/v2, ...) instead. This reads the Go build info of
+# every binary in every image of every listed chart. See
+# .github/scripts/verify-core-module.sh and openeverest/plugin-hub#54.
+
+on:
+  pull_request:
+    paths:
+      - 'extensions/**'
+      - '.github/scripts/verify-core-module.sh'
+      - '.github/scripts/lib/core-module.awk'
+      - '.github/scripts/tests/verify-core-module.test.sh'
+      - '.github/scripts/tests/fixtures/core-module/**'
+      - '.github/workflows/verify-core-module.yaml'
+
+  # Catch extensions released with core after their formula last changed, and
+  # allow manual runs.
+  schedule:
+    - cron: '41 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  verify:
+    name: Extension binaries do not link the OpenEverest core module
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      # false: a binary linking core only warns, since every extension links it
+      # until it runs provider-sdk migrate. Set to true right after OpenEverest
+      # 2.0.0-rc.1, once the first-party extensions are re-released on it
+      # (openeverest/plugin-hub#54). A binary linking both core and api/v2
+      # fails either way.
+      ENFORCE_LEAF_CORE: 'false'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          # Pull requests compare their formulas with the base branch.
+          fetch-depth: 0
+
+      - name: Install yq
+        run: |
+          sudo wget -qO /usr/local/bin/yq \
+            https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64
+          sudo chmod +x /usr/local/bin/yq
+          yq --version
+
+      - name: Test the check
+        run: bash .github/scripts/tests/verify-core-module.test.sh
+
+      - name: Install helm
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash
+          helm version
+
+      - name: Install crane
+        env:
+          CRANE_VERSION: v0.22.1
+          CRANE_SHA256: 0ab7a1d6932a213aed964ce97666c3077fe691c8606413674a8b3e0b9ec4cda0
+        run: |
+          curl -fsSLo crane.tar.gz \
+            "https://github.com/google/go-containerregistry/releases/download/${CRANE_VERSION}/go-containerregistry_Linux_x86_64.tar.gz"
+          echo "${CRANE_SHA256}  crane.tar.gz" | sha256sum -c -
+          sudo tar -xzf crane.tar.gz -C /usr/local/bin crane
+          rm crane.tar.gz
+          crane version
+
+      - name: Install Go
+        # Only `go version -m` is used: it reads the build info of binaries
+        # built by any Go release.
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: stable
+          cache: false
+
+      - name: Authenticate to ghcr.io
+        # Anonymous pulls of public packages work, but logging in with the
+        # workflow token avoids unauthenticated rate limits.
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ACTOR: ${{ github.actor }}
+        run: |
+          echo "$GITHUB_TOKEN" | helm registry login ghcr.io -u "$ACTOR" --password-stdin
+          echo "$GITHUB_TOKEN" | crane auth login ghcr.io -u "$ACTOR" --password-stdin
+
+      - name: Check extension binaries for the OpenEverest core module
+        # Pull requests check the formulas they change (every extension when
+        # they change this check); the schedule and manual runs check all.
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            bash .github/scripts/verify-core-module.sh --changed-since "$BASE_SHA"
+          else
+            bash .github/scripts/verify-core-module.sh
+          fi

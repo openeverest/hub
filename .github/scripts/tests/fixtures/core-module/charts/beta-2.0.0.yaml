@@ -1,0 +1,12 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: beta
+spec:
+  template:
+    spec:
+      containers:
+        - name: provider
+          image: example.com/mixed:1.0
+        - name: shared
+          image: example.com/alpha:1.0

@@ -1,0 +1,57 @@
+# A CRD whose schema has "containers" and "image" properties: not images.
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  name: alphas.example.com
+spec:
+  versions:
+    - name: v1
+      schema:
+        openAPIV3Schema:
+          properties:
+            containers:
+              type: array
+              items:
+                properties:
+                  image:
+                    type: string
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: provider-alpha
+spec:
+  template:
+    spec:
+      initContainers:
+        - name: init
+          image: example.com/new:1.0
+      containers:
+        - name: provider
+          image: example.com/alpha:1.0
+        - name: operator
+          image: example.com/operator:1.0
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: operator
+spec:
+  template:
+    spec:
+      containers:
+        - name: operator
+          image: example.com/operator:1.0
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: cleanup
+spec:
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - name: cleanup
+              image: example.com/missing:1.0
