@@ -356,9 +356,19 @@
         "chart": {
           "channels": {
             "stable": {
-              "head": "0.5.2",
+              "head": "1.0.0",
               "ref": "oci://ghcr.io/openeverest/charts/provider-cloudnative-pg",
               "releases": [
+                {
+                  "contractVersion": "2.0.0",
+                  "digest": "sha256:fa7126cafe2791ebf3fbe68fa2da0332ccd0d45197dd64655770c9ea68e457fe",
+                  "version": "1.0.0"
+                },
+                {
+                  "contractVersion": "2.0.0-rc.1",
+                  "digest": "sha256:3d4e80ffee70b8e9b42acb94bc7aab20686c5b0c1f3165bb3e48555f7509cdd3",
+                  "version": "0.6.0"
+                },
                 {
                   "contractVersion": "2.0.0-alpha.2",
                   "digest": "sha256:8e7eb54cc837ee6ba9f767bb33e963a63ac5058b84c0079b7a6c14ee76f51e8f",
@@ -415,7 +425,7 @@
                   "version": "0.3.4"
                 }
               ],
-              "version": "0.5.2"
+              "version": "1.0.0"
             }
           },
           "defaultChannel": "stable"
@@ -487,7 +497,7 @@
       "name": "cloudnative-pg",
       "plugin": null,
       "provider": {
-        "providerName": "provider-cloudnative-pg",
+        "providerName": "cloudnative-pg",
         "supportedEngines": [
           "postgresql"
         ]
@@ -598,9 +608,15 @@
         "chart": {
           "channels": {
             "stable": {
-              "head": "0.2.0",
+              "head": "0.3.0",
               "ref": "oci://ghcr.io/openeverest/charts/provider-ducklake",
               "releases": [
+                {
+                  "contractVersion": "2.0.0",
+                  "digest": "sha256:78b4f013a1f0851df7e3400535351d21836e55272a50d47219b2d65095aa1a44",
+                  "kubeVersion": ">=1.32.0-0",
+                  "version": "0.3.0"
+                },
                 {
                   "contractVersion": "2.0.0-alpha.2",
                   "digest": "sha256:6be733aef6e29231e2765b1a7cf3675c39fa99dc7cd4d36a86b9239f5d615ea9",
@@ -623,7 +639,7 @@
                   "version": "0.1.0"
                 }
               ],
-              "version": "0.2.0"
+              "version": "0.3.0"
             }
           },
           "defaultChannel": "stable"
@@ -1423,9 +1439,19 @@
         "chart": {
           "channels": {
             "stable": {
-              "head": "0.1.2",
+              "head": "0.3.0",
               "ref": "oci://ghcr.io/openeverest/charts/monitoring-otel",
               "releases": [
+                {
+                  "contractVersion": "2.0.0",
+                  "digest": "sha256:9e14e05052e0e7b8945ed2c92596447e8197c520b650c47041ae4799a8164404",
+                  "version": "0.3.0"
+                },
+                {
+                  "contractVersion": "2.0.0-rc.1",
+                  "digest": "sha256:1ccf29f7a63b116fc1b0b8751f6e0ea35f8bf08becf47fb68a9dd44c231aff1a",
+                  "version": "0.2.0"
+                },
                 {
                   "contractVersion": "2.0.0-alpha.2",
                   "digest": "sha256:396110d83f97fa9f0ad3b2425b8b8f6be044e76f9878336108b0f371f99a2e3b",
@@ -1436,7 +1462,7 @@
                   "version": "0.1.1"
                 }
               ],
-              "version": "0.1.2"
+              "version": "0.3.0"
             }
           },
           "defaultChannel": "stable"
@@ -1446,7 +1472,7 @@
         "monitoring",
         "observability"
       ],
-      "description": "Send the metrics of OpenEverest database instances to any OTLP receiver\n(Grafana Cloud, Datadog, Elastic, an OpenTelemetry Collector, or Prometheus\nand VictoriaMetrics over OTLP). Installs the `opentelemetry` MonitoringClass\nand a controller that runs an OpenTelemetry Collector per destination,\nscraping the metrics endpoints the provider publishes.\n",
+      "description": "Send the metrics and logs of OpenEverest database instances to any OTLP receiver\n(Grafana Cloud, Datadog, Elastic, an OpenTelemetry Collector, or Prometheus\nand VictoriaMetrics over OTLP). Installs the `opentelemetry` MonitoringClass\nand a controller that runs OpenTelemetry Collectors for each destination,\ncollecting the metrics endpoints and log streams the provider publishes.\n",
       "displayName": "OpenTelemetry",
       "health": "unknown",
       "homepage": "https://github.com/openeverest/monitoring-otel",
@@ -1479,7 +1505,7 @@
             "name": "Prometheus Operator CRDs"
           },
           {
-            "description": "Runs the collector of each destination. Use a collector image with the prometheus receiver, the otlp and otlphttp exporters and the basicauth and bearertokenauth extensions, such as otel/opentelemetry-collector-k8s.",
+            "description": "Runs the collector of each destination. Use a collector image with the prometheus and filelog receivers, the k8sattributes, filter and transform processors, the otlp and otlphttp exporters and the basicauth and bearertokenauth extensions, such as otel/opentelemetry-collector-k8s.",
             "helm": {
               "createNamespace": true,
               "defaultValues": {
@@ -1502,10 +1528,7 @@
           ],
           "executionModes": [
             "ExtensionManaged"
-          ],
-          "requires": {
-            "metrics": true
-          }
+          ]
         }
       },
       "keywords": [
@@ -1513,7 +1536,8 @@
         "otel",
         "otlp",
         "opentelemetry-collector",
-        "metrics"
+        "metrics",
+        "logs"
       ],
       "license": "Apache-2.0",
       "maintainers": [
@@ -1523,7 +1547,7 @@
           "name": "OpenEverest Team"
         }
       ],
-      "maturity": "alpha",
+      "maturity": "stable",
       "name": "monitoring-otel",
       "plugin": null,
       "provider": null,
@@ -1615,7 +1639,7 @@
           "name": "OpenEverest Team"
         }
       ],
-      "maturity": "alpha",
+      "maturity": "stable",
       "name": "monitoring-pmm",
       "plugin": null,
       "provider": null,
@@ -1631,9 +1655,19 @@
         "chart": {
           "channels": {
             "stable": {
-              "head": "0.2.0",
+              "head": "0.4.0",
               "ref": "oci://ghcr.io/openeverest/charts/monitoring-prometheus",
               "releases": [
+                {
+                  "contractVersion": "2.0.0",
+                  "digest": "sha256:606fe2b1f3a27f338f4a3da82a38b4df97b6ce37002e72a89be6809b2a94f227",
+                  "version": "0.4.0"
+                },
+                {
+                  "contractVersion": "2.0.0-rc.1",
+                  "digest": "sha256:ede62380e6a72a80a9518fb98ad7bcc32ae6f3eb686aaa6e6289c1cbb66258b5",
+                  "version": "0.3.0"
+                },
                 {
                   "contractVersion": "2.0.0-alpha.2",
                   "digest": "sha256:4ef6db27e25a53cba0d472321e943cfe269dee968756314ae7dd73a192e67f4b",
@@ -1644,7 +1678,7 @@
                   "version": "0.1.0"
                 }
               ],
-              "version": "0.2.0"
+              "version": "0.4.0"
             }
           },
           "defaultChannel": "stable"
@@ -1704,7 +1738,7 @@
           "name": "OpenEverest Team"
         }
       ],
-      "maturity": "alpha",
+      "maturity": "stable",
       "name": "monitoring-prometheus",
       "plugin": null,
       "provider": null,
@@ -1800,9 +1834,19 @@
         "chart": {
           "channels": {
             "stable": {
-              "head": "0.2.0",
+              "head": "0.4.0",
               "ref": "oci://ghcr.io/openeverest/charts/monitoring-victoriametrics",
               "releases": [
+                {
+                  "contractVersion": "2.0.0",
+                  "digest": "sha256:209f70a63143e7ec10822b0bf1c9311fcba6617e4fae76a1552776574062b930",
+                  "version": "0.4.0"
+                },
+                {
+                  "contractVersion": "2.0.0-rc.1",
+                  "digest": "sha256:f3c0f69ed5548ea98cdbe8457a4e0f9cca3cab0cacfb5dd8af825956afcd0d43",
+                  "version": "0.3.0"
+                },
                 {
                   "contractVersion": "2.0.0-alpha.2",
                   "digest": "sha256:cca0ee7cb3861d35196664bdbf4b8652e84f2b379addbb8e1d1c3508b6a26cc7",
@@ -1813,7 +1857,7 @@
                   "version": "0.1.0"
                 }
               ],
-              "version": "0.2.0"
+              "version": "0.4.0"
             }
           },
           "defaultChannel": "stable"
@@ -1868,7 +1912,7 @@
           "name": "OpenEverest Team"
         }
       ],
-      "maturity": "alpha",
+      "maturity": "stable",
       "name": "monitoring-victoriametrics",
       "plugin": null,
       "provider": null,
@@ -2675,9 +2719,14 @@
         "chart": {
           "channels": {
             "stable": {
-              "head": "0.2.1",
+              "head": "0.3.0",
               "ref": "oci://ghcr.io/solanicaio/charts/audit",
               "releases": [
+                {
+                  "contractVersion": "2.0.0-rc.1",
+                  "digest": "sha256:36a78e921358d9086ee01b77b353728817fa5b8f75c60f47d813e642f15566b6",
+                  "version": "0.3.0"
+                },
                 {
                   "digest": "sha256:faf04b19caaad353ebe089a3aff587eb17b38dd3c1b3534c614d0ebd4ebd75c7",
                   "version": "0.2.1"
@@ -2687,7 +2736,7 @@
                   "version": "0.2.0"
                 }
               ],
-              "version": "0.2.1"
+              "version": "0.3.0"
             }
           },
           "defaultChannel": "stable"
@@ -2833,9 +2882,19 @@
         "chart": {
           "channels": {
             "stable": {
-              "head": "0.2.3",
+              "head": "0.3.1",
               "ref": "oci://ghcr.io/solanicaio/charts/plugin-branching",
               "releases": [
+                {
+                  "contractVersion": "2.0.0-rc.1",
+                  "digest": "sha256:93386d97b1d946db251a5ee7f564d90a3fc9dd595065675ba4468fc61228f554",
+                  "version": "0.3.1"
+                },
+                {
+                  "contractVersion": "2.0.0-rc.1",
+                  "digest": "sha256:b4d1e4ac858c0a269e998da79fb2c90ade0de7065c8a1c555d89125af8299177",
+                  "version": "0.3.0"
+                },
                 {
                   "digest": "sha256:e19ed17186ed743931cad7c751984407c26ee7a0eca3812ede6e7bff7ef4a1a8",
                   "version": "0.2.3"
@@ -2853,7 +2912,7 @@
                   "version": "0.2.0"
                 }
               ],
-              "version": "0.2.3"
+              "version": "0.3.1"
             }
           },
           "defaultChannel": "stable"
@@ -2929,9 +2988,21 @@
         "chart": {
           "channels": {
             "stable": {
-              "head": "0.1.8",
+              "head": "0.3.0",
               "ref": "oci://ghcr.io/openeverest/charts/plugin-duckdb",
               "releases": [
+                {
+                  "contractVersion": "2.0.0",
+                  "digest": "sha256:31780f142c29604a836c1c01054f49d89bbcdc6c6254065dc8f61f1fa55af1e6",
+                  "kubeVersion": ">=1.32.0-0",
+                  "version": "0.3.0"
+                },
+                {
+                  "contractVersion": "2.0.0-rc.1",
+                  "digest": "sha256:378ae3300599bb9936d952a00e1f7b75daa74a8b7f01463d4fbd357dcf551463",
+                  "kubeVersion": ">=1.32.0-0",
+                  "version": "0.2.0"
+                },
                 {
                   "digest": "sha256:bd672e351f0660f8cd642d466c193fb588ef28c1f1b51d3f27a32b7b56518139",
                   "kubeVersion": ">=1.32.0-0",
@@ -2978,7 +3049,7 @@
                   "version": "0.1.0"
                 }
               ],
-              "version": "0.1.8"
+              "version": "0.3.0"
             }
           },
           "defaultChannel": "stable"
@@ -3396,9 +3467,14 @@
         "chart": {
           "channels": {
             "stable": {
-              "head": "0.1.4",
+              "head": "0.2.0",
               "ref": "oci://ghcr.io/openeverest/charts/plugin-migrations",
               "releases": [
+                {
+                  "contractVersion": "2.0.0-rc.1",
+                  "digest": "sha256:d5a8347134bec2fa39a1fc0be4fc69b765e2eb3b4b2daab3ce7e085b22f2bedc",
+                  "version": "0.2.0"
+                },
                 {
                   "digest": "sha256:01622eed0a430ca747905c20935edc1871d59d0396ca8ec9f0a1248d33505c04",
                   "version": "0.1.4"
@@ -3420,7 +3496,7 @@
                   "version": "0.1.0"
                 }
               ],
-              "version": "0.1.4"
+              "version": "0.2.0"
             }
           },
           "defaultChannel": "stable"
@@ -3484,9 +3560,18 @@
         "chart": {
           "channels": {
             "stable": {
-              "head": "0.1.20",
+              "head": "0.2.0",
               "ref": "oci://ghcr.io/openeverest/charts/plugin-mongodb-explorer",
               "releases": [
+                {
+                  "contractVersion": "2.0.0-rc.1",
+                  "digest": "sha256:67d55d7c4cef12c37d5a0625c066ad63a0803bc138dfa850888a4775d469803a",
+                  "version": "0.2.0"
+                },
+                {
+                  "digest": "sha256:538d63b784d0989e7db30439136a51c8b5091645f14ed5b750ee8b88ee26682a",
+                  "version": "0.1.21"
+                },
                 {
                   "digest": "sha256:1b18ba92c1a63acc6cf43cca0ab65a08223e9dce2c6379b08f1ea549438d08f6",
                   "version": "0.1.20"
@@ -3556,7 +3641,7 @@
                   "version": "0.1.3"
                 }
               ],
-              "version": "0.1.20"
+              "version": "0.2.0"
             }
           },
           "defaultChannel": "stable"
@@ -3617,9 +3702,23 @@
         "chart": {
           "channels": {
             "stable": {
-              "head": "0.3.2",
+              "head": "0.5.0",
               "ref": "oci://ghcr.io/openeverest/charts/plugin-user-management",
               "releases": [
+                {
+                  "contractVersion": "2.0.0",
+                  "digest": "sha256:db8d40fdb6a6e1e2b7afa303f907c9d5842656500f1bb886baf3608fe736e46d",
+                  "version": "0.5.0"
+                },
+                {
+                  "contractVersion": "2.0.0-rc.1",
+                  "digest": "sha256:d5739c3a5c0f9678f2b77950630d8541c8e4a2593ae1568b5e7289de5ec3e538",
+                  "version": "0.4.0"
+                },
+                {
+                  "digest": "sha256:eddfeab8a21b16d125d38c36ddef70a04dc644f49192c10eb62804ad29c4d2ba",
+                  "version": "0.3.3"
+                },
                 {
                   "digest": "sha256:c42ce40c51950e29c3114a57057d2f7c1bbb2fff5b1172526b34acaf98903014",
                   "version": "0.3.2"
@@ -3689,7 +3788,7 @@
                   "version": "0.1.0"
                 }
               ],
-              "version": "0.3.2"
+              "version": "0.5.0"
             }
           },
           "defaultChannel": "stable"
@@ -3753,9 +3852,14 @@
         "chart": {
           "channels": {
             "stable": {
-              "head": "0.3.1",
+              "head": "0.4.0",
               "ref": "oci://ghcr.io/openeverest/charts/provider-seaweedfs",
               "releases": [
+                {
+                  "contractVersion": "2.0.0",
+                  "digest": "sha256:43b37b58f25c964b639eb1eb4d1c9ff95b137866dd1e4be8cccd27107494c071",
+                  "version": "0.4.0"
+                },
                 {
                   "digest": "sha256:73e475f1697b4f562c391a04e82e56e4d08ee308fe9e290eb2162fb3db814762",
                   "version": "0.3.1"
@@ -3777,7 +3881,7 @@
                   "version": "0.1.1"
                 }
               ],
-              "version": "0.3.1"
+              "version": "0.4.0"
             }
           },
           "defaultChannel": "stable"
@@ -3794,7 +3898,9 @@
         ],
         "versions": [
           "4.47",
-          "4.48"
+          "4.48",
+          "4.54",
+          "4.58"
         ]
       },
       "categories": [
@@ -3831,7 +3937,7 @@
       "name": "seaweedfs",
       "plugin": null,
       "provider": {
-        "providerName": "provider-seaweedfs",
+        "providerName": "seaweedfs",
         "supportedEngines": [
           "seaweedfs"
         ]
@@ -4142,7 +4248,7 @@
   "kind": "ExtensionIndex",
   "metadata": {
     "catalogId": "openeverest-official",
-    "generatedAt": "2026-12-31T16:43:57Z",
+    "generatedAt": "2027-01-01T23:33:10+03:00",
     "schemaVersion": "v1",
     "totalExtensions": 37,
     "totalSolutions": 1

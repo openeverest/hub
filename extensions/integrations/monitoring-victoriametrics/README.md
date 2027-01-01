@@ -18,7 +18,7 @@ An OpenEverest **integration** (area: monitoring).
 
 ## Prerequisites
 
-- OpenEverest `2.0.0-dev.5` or later (monitoring API).
+- OpenEverest `2.0.0` or later.
 - The VictoriaMetrics Operator (`v0.75.x`) and a VMAgent that selects the
   generated VMPodScrapes.
 
@@ -36,7 +36,7 @@ OPENEVEREST_NAMESPACE=openeverest-system
 
 helm install monitoring-victoriametrics \
   oci://ghcr.io/openeverest/charts/monitoring-victoriametrics \
-  --version 0.1.0 \
+  --version 0.4.0 \
   --namespace "$OPENEVEREST_NAMESPACE"
 ```
 

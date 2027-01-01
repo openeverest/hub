@@ -18,7 +18,7 @@ SQL, import data and explore tables.
 - Catalog backups and point-in-time recovery; restore creates a new lakehouse
 - Table inventory and report-first maintenance operations
 
-> Early-stage (0.1.2): evaluated against SeaweedFS and a pinned MinIO release.
+> Early-stage (0.3.0): evaluated against SeaweedFS and a pinned MinIO release.
 > Not for production use.
 
 ## Prerequisites
@@ -41,6 +41,6 @@ OPENEVEREST_NAMESPACE=openeverest-system
 
 helm install provider-ducklake \
   oci://ghcr.io/openeverest/charts/provider-ducklake \
-  --version 0.1.2 \
+  --version 0.3.0 \
   --namespace "$OPENEVEREST_NAMESPACE"
 ```
