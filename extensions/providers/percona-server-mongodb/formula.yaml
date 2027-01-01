@@ -20,7 +20,7 @@ metadata:
   homepage: https://github.com/openeverest/provider-percona-server-mongodb
   sourceRepo: https://github.com/openeverest/provider-percona-server-mongodb
   license: Apache-2.0
-  maturity: beta
+  maturity: stable
   maintainers:
     - name: "OpenEverest Team"
       email: "cncf-openeverest-maintainers@lists.cncf.io"
@@ -48,7 +48,7 @@ spec:
       channels:
         stable:
           ref: oci://ghcr.io/openeverest/charts/provider-percona-server-mongodb
-          version: "0.8.0"
+          version: "1.0.0"
 
   install:
     helm:

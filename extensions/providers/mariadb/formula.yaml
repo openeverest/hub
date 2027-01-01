@@ -23,7 +23,7 @@ metadata:
   homepage: https://github.com/openeverest/provider-mariadb
   sourceRepo: https://github.com/openeverest/provider-mariadb
   license: Apache-2.0
-  maturity: beta
+  maturity: stable
   maintainers:
     - name: "OpenEverest Team"
       email: "cncf-openeverest-maintainers@lists.cncf.io"
@@ -51,7 +51,7 @@ spec:
       channels:
         stable:
           ref: oci://ghcr.io/openeverest/charts/provider-mariadb
-          version: "0.4.1"
+          version: "1.0.0"
 
   install:
     helm:

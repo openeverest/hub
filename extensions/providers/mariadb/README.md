@@ -26,7 +26,7 @@ OPENEVEREST_NAMESPACE=openeverest-system
 
 helm install provider-mariadb \
   oci://ghcr.io/openeverest/charts/provider-mariadb \
-  --version 0.1.2 \
+  --version 1.0.0 \
   --namespace "$OPENEVEREST_NAMESPACE" \
   --create-namespace
 ```

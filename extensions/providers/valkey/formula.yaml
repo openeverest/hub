@@ -8,7 +8,7 @@ metadata:
   icon: ./valkey_icon.png
   description: |
     Valkey clusters powered by the Valkey Kubernetes Operator.
-    Supports replication and sharded cluster topologies. Very early stage.
+    Supports replication and sharded cluster topologies.
   categories:
     - database
     - valkey
@@ -20,7 +20,7 @@ metadata:
   homepage: https://github.com/openeverest/provider-valkey
   sourceRepo: https://github.com/openeverest/provider-valkey
   license: Apache-2.0
-  maturity: beta
+  maturity: stable
   maintainers:
     - name: "OpenEverest Team"
       email: "cncf-openeverest-maintainers@lists.cncf.io"
@@ -45,7 +45,7 @@ spec:
       channels:
         stable:
           ref: oci://ghcr.io/openeverest/charts/provider-valkey
-          version: "0.3.1"
+          version: "1.0.1"
   install:
     helm:
       releaseName: provider-valkey
