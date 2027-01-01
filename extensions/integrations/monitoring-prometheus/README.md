@@ -18,7 +18,7 @@ An OpenEverest **integration** (area: monitoring).
 
 ## Prerequisites
 
-- OpenEverest `2.0.0-dev.5` or later (monitoring API).
+- OpenEverest `2.0.0` or later.
 - The Prometheus Operator (`v0.79` or later) and a `Prometheus` that selects
   the generated PodMonitors, e.g. from
   [kube-prometheus-stack](https://github.com/prometheus-community/helm-charts/tree/main/charts/kube-prometheus-stack).
@@ -37,7 +37,7 @@ OPENEVEREST_NAMESPACE=openeverest-system
 
 helm install monitoring-prometheus \
   oci://ghcr.io/openeverest/charts/monitoring-prometheus \
-  --version 0.1.0 \
+  --version 0.4.0 \
   --namespace "$OPENEVEREST_NAMESPACE"
 ```
 

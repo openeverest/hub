@@ -24,7 +24,7 @@ metadata:
   homepage: https://github.com/openeverest/monitoring-pmm
   sourceRepo: https://github.com/openeverest/monitoring-pmm
   license: Apache-2.0
-  maturity: alpha
+  maturity: stable
   maintainers:
     - name: "OpenEverest Team"
       email: "cncf-openeverest-maintainers@lists.cncf.io"
