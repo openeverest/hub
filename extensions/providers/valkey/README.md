@@ -23,7 +23,7 @@ OPENEVEREST_NAMESPACE=openeverest-system
 
 helm install provider-valkey \
   oci://ghcr.io/openeverest/charts/provider-valkey \
-  --version 0.3.0 \
+  --version 1.0.1 \
   --namespace "$OPENEVEREST_NAMESPACE" \
   --create-namespace
 ```

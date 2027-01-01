@@ -24,7 +24,7 @@ OPENEVEREST_NAMESPACE=openeverest-system
 
 helm install provider-percona-postgresql \
   oci://ghcr.io/openeverest/charts/provider-percona-postgresql \
-  --version 0.8.0 \
+  --version 1.0.0 \
   --namespace "$OPENEVEREST_NAMESPACE" \
   --create-namespace
 ```

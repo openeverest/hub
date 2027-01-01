@@ -21,7 +21,7 @@ touching the tables.
 - Access follows OpenEverest users and grants
   ([`plugin-user-management`](../plugin-user-management/))
 
-> Early-stage (0.1.4). Not for production use.
+> Early-stage (0.3.0). Not for production use.
 
 ## Source
 
@@ -41,7 +41,7 @@ OPENEVEREST_NAMESPACE=openeverest-system
 
 helm install plugin-duckdb \
   oci://ghcr.io/openeverest/charts/plugin-duckdb \
-  --version 0.1.4 \
+  --version 0.3.0 \
   --namespace "$OPENEVEREST_NAMESPACE" \
   --set openeverest.enabled=true
 ```

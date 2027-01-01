@@ -5,7 +5,8 @@ MongoDB clusters managed by the
 wrapped as an OpenEverest **provider**.
 
 Supports replica-set and sharded-cluster topologies, point-in-time recovery, and
-the standard Percona toolset (backups via PBM, monitoring via PMM).
+the standard Percona toolset (backups via PBM, monitoring via PMM or
+`mongodb_exporter`).
 
 ## Source
 
@@ -24,7 +25,7 @@ OPENEVEREST_NAMESPACE=openeverest-system
 
 helm install provider-percona-server-mongodb \
   oci://ghcr.io/openeverest/charts/provider-percona-server-mongodb \
-  --version 0.7.1 \
+  --version 1.0.0 \
   --namespace "$OPENEVEREST_NAMESPACE" \
   --create-namespace
 ```

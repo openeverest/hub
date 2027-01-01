@@ -27,7 +27,7 @@ OPENEVEREST_NAMESPACE=openeverest-system
 
 helm install provider-seaweedfs \
   oci://ghcr.io/openeverest/charts/provider-seaweedfs \
-  --version 0.1.1 \
+  --version 0.4.0 \
   --namespace "$OPENEVEREST_NAMESPACE" \
   --create-namespace
 ```
