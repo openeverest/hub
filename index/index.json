@@ -497,7 +497,7 @@
       "name": "cloudnative-pg",
       "plugin": null,
       "provider": {
-        "providerName": "provider-cloudnative-pg",
+        "providerName": "cloudnative-pg",
         "supportedEngines": [
           "postgresql"
         ]
@@ -2719,9 +2719,14 @@
         "chart": {
           "channels": {
             "stable": {
-              "head": "0.2.1",
+              "head": "0.3.0",
               "ref": "oci://ghcr.io/solanicaio/charts/audit",
               "releases": [
+                {
+                  "contractVersion": "2.0.0-rc.1",
+                  "digest": "sha256:36a78e921358d9086ee01b77b353728817fa5b8f75c60f47d813e642f15566b6",
+                  "version": "0.3.0"
+                },
                 {
                   "digest": "sha256:faf04b19caaad353ebe089a3aff587eb17b38dd3c1b3534c614d0ebd4ebd75c7",
                   "version": "0.2.1"
@@ -2731,7 +2736,7 @@
                   "version": "0.2.0"
                 }
               ],
-              "version": "0.2.1"
+              "version": "0.3.0"
             }
           },
           "defaultChannel": "stable"
@@ -2877,9 +2882,19 @@
         "chart": {
           "channels": {
             "stable": {
-              "head": "0.2.3",
+              "head": "0.3.1",
               "ref": "oci://ghcr.io/solanicaio/charts/plugin-branching",
               "releases": [
+                {
+                  "contractVersion": "2.0.0-rc.1",
+                  "digest": "sha256:93386d97b1d946db251a5ee7f564d90a3fc9dd595065675ba4468fc61228f554",
+                  "version": "0.3.1"
+                },
+                {
+                  "contractVersion": "2.0.0-rc.1",
+                  "digest": "sha256:b4d1e4ac858c0a269e998da79fb2c90ade0de7065c8a1c555d89125af8299177",
+                  "version": "0.3.0"
+                },
                 {
                   "digest": "sha256:e19ed17186ed743931cad7c751984407c26ee7a0eca3812ede6e7bff7ef4a1a8",
                   "version": "0.2.3"
@@ -2897,7 +2912,7 @@
                   "version": "0.2.0"
                 }
               ],
-              "version": "0.2.3"
+              "version": "0.3.1"
             }
           },
           "defaultChannel": "stable"
@@ -2973,9 +2988,21 @@
         "chart": {
           "channels": {
             "stable": {
-              "head": "0.1.8",
+              "head": "0.3.0",
               "ref": "oci://ghcr.io/openeverest/charts/plugin-duckdb",
               "releases": [
+                {
+                  "contractVersion": "2.0.0",
+                  "digest": "sha256:31780f142c29604a836c1c01054f49d89bbcdc6c6254065dc8f61f1fa55af1e6",
+                  "kubeVersion": ">=1.32.0-0",
+                  "version": "0.3.0"
+                },
+                {
+                  "contractVersion": "2.0.0-rc.1",
+                  "digest": "sha256:378ae3300599bb9936d952a00e1f7b75daa74a8b7f01463d4fbd357dcf551463",
+                  "kubeVersion": ">=1.32.0-0",
+                  "version": "0.2.0"
+                },
                 {
                   "digest": "sha256:bd672e351f0660f8cd642d466c193fb588ef28c1f1b51d3f27a32b7b56518139",
                   "kubeVersion": ">=1.32.0-0",
@@ -3022,7 +3049,7 @@
                   "version": "0.1.0"
                 }
               ],
-              "version": "0.1.8"
+              "version": "0.3.0"
             }
           },
           "defaultChannel": "stable"
@@ -3440,9 +3467,14 @@
         "chart": {
           "channels": {
             "stable": {
-              "head": "0.1.4",
+              "head": "0.2.0",
               "ref": "oci://ghcr.io/openeverest/charts/plugin-migrations",
               "releases": [
+                {
+                  "contractVersion": "2.0.0-rc.1",
+                  "digest": "sha256:d5a8347134bec2fa39a1fc0be4fc69b765e2eb3b4b2daab3ce7e085b22f2bedc",
+                  "version": "0.2.0"
+                },
                 {
                   "digest": "sha256:01622eed0a430ca747905c20935edc1871d59d0396ca8ec9f0a1248d33505c04",
                   "version": "0.1.4"
@@ -3464,7 +3496,7 @@
                   "version": "0.1.0"
                 }
               ],
-              "version": "0.1.4"
+              "version": "0.2.0"
             }
           },
           "defaultChannel": "stable"
@@ -3857,7 +3889,9 @@
         ],
         "versions": [
           "4.47",
-          "4.48"
+          "4.48",
+          "4.54",
+          "4.58"
         ]
       },
       "categories": [
@@ -3894,7 +3928,7 @@
       "name": "seaweedfs",
       "plugin": null,
       "provider": {
-        "providerName": "provider-seaweedfs",
+        "providerName": "seaweedfs",
         "supportedEngines": [
           "seaweedfs"
         ]
@@ -4205,7 +4239,7 @@
   "kind": "ExtensionIndex",
   "metadata": {
     "catalogId": "openeverest-official",
-    "generatedAt": "2027-01-01T23:26:41+03:00",
+    "generatedAt": "2027-01-01T23:32:38+03:00",
     "schemaVersion": "v1",
     "totalExtensions": 37,
     "totalSolutions": 1
