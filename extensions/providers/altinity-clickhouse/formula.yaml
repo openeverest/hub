@@ -8,8 +8,8 @@ metadata:
   icon: ./clickhouse_icon.svg
   description: |
     ClickHouse clusters powered by the Altinity Kubernetes Operator for
-    ClickHouse. Supports standalone and replicated topologies with a bundled
-    ClickHouse Keeper quorum.
+    ClickHouse. Supports standalone and replicated topologies, sharding, and
+    scheduled backups, with a bundled ClickHouse Keeper quorum.
   categories:
     - database
     - clickhouse
@@ -22,14 +22,14 @@ metadata:
   homepage: https://github.com/openeverest/provider-altinity-clickhouse
   sourceRepo: https://github.com/openeverest/provider-altinity-clickhouse
   license: Apache-2.0
-  maturity: alpha
+  maturity: stable
   maintainers:
     - name: "OpenEverest Team"
       email: "cncf-openeverest-maintainers@lists.cncf.io"
       github: "openeverest"
 spec:
   provider:
-    providerName: provider-altinity-clickhouse
+    providerName: altinity-clickhouse
     supportedEngines:
       - clickhouse
   capabilities:
@@ -40,13 +40,14 @@ spec:
     encryption: true
     topologies: ["standalone", "replicated"]
     versions: ["24.8", "25.3", "25.5", "26.3", "26.8"]
+    sharding: true
   artifacts:
     chart:
       defaultChannel: stable
       channels:
         stable:
           ref: oci://ghcr.io/openeverest/charts/provider-altinity-clickhouse
-          version: "0.6.3"
+          version: "1.0.0"
   install:
     helm:
       releaseName: provider-altinity-clickhouse

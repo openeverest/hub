@@ -19,7 +19,7 @@ Send the metrics and Query Analytics of OpenEverest database instances to a
 
 ## Prerequisites
 
-- OpenEverest `2.0.0-dev.5` or later (monitoring API).
+- OpenEverest `2.0.0` or later.
 - A [PMM 3 server](https://docs.percona.com/percona-monitoring-and-management/3/install-pmm/install-pmm-server/deployment-options/helm/index.html)
   reachable from the cluster.
 
@@ -37,7 +37,7 @@ OPENEVEREST_NAMESPACE=openeverest-system
 
 helm install monitoring-pmm \
   oci://ghcr.io/openeverest/charts/monitoring-pmm \
-  --version 0.1.0 \
+  --version 0.3.0 \
   --namespace "$OPENEVEREST_NAMESPACE"
 ```
 
