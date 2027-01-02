@@ -2817,9 +2817,14 @@
         "chart": {
           "channels": {
             "stable": {
-              "head": "0.4.0",
+              "head": "0.5.0",
               "ref": "oci://ghcr.io/openeverest/charts/plugin-bench",
               "releases": [
+                {
+                  "contractVersion": "2.0.0-rc.1",
+                  "digest": "sha256:eed11b0a7e5ea7f780e1367b7b26ba736b5c41edd9603b0823fb9d0e109bedde",
+                  "version": "0.5.0"
+                },
                 {
                   "digest": "sha256:0793e08ac46506461874accbbcbb9b1a54ff4a7833487cc0d0ddbcc0044980a1",
                   "version": "0.4.0"
@@ -2833,7 +2838,7 @@
                   "version": "0.1.0"
                 }
               ],
-              "version": "0.4.0"
+              "version": "0.5.0"
             }
           },
           "defaultChannel": "stable"
@@ -4371,7 +4376,7 @@
   "kind": "ExtensionIndex",
   "metadata": {
     "catalogId": "openeverest-official",
-    "generatedAt": "2027-01-01T23:34:47+03:00",
+    "generatedAt": "2027-01-01T23:35:44+03:00",
     "schemaVersion": "v1",
     "totalExtensions": 38,
     "totalSolutions": 1
